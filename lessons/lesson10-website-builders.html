@@ -1,0 +1,289 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson X: Website Builders - ELEC 2 Web Design</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><span class="logo-icon">◈</span></div>
+                <div class="system-title"><h1>ELEC 2 Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Course</a></li>
+                    <li><a href="../syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson X</span>
+                    <h2>Website Builders</h2>
+                    <p>Explore popular website builders like Wix, Squarespace, and Weebly, and learn how drag-and-drop interfaces and pre-designed templates simplify web design.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);" onmouseover="this.style.background='#2c5282'; this.style.borderColor='#2c5282'" onmouseout="this.style.background='#1a365d'; this.style.borderColor='#1a365d'">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+    <main class="lesson-content">
+        <div class="container">
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="lesson9-cms.html">&larr; Previous: CMS</a></div>
+                <div class="nav-group"><a href="lesson11-cloud-computing.html">Next: Cloud Computing &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <div class="lesson-image-container">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/WordPress.com_logo.svg/400px-WordPress.com_logo.svg.png" alt="Website builder example" loading="lazy" style="max-height:200px;" onerror="this.style.display='none'">
+                    <p class="image-caption">Figure 10.1: Website builders provide visual interfaces for creating sites without coding (Wikimedia Commons)</p>
+                </div>
+
+                <p>Website builders are online tools or software that allow users to create websites without needing to write code. They provide pre-designed templates and a drag-and-drop interface, making web design accessible to those without technical expertise. Website builders generally fall into two categories: <strong>online proprietary tools</strong> (offered by web hosting companies) and <strong>application software</strong> (programs that run on personal computers).</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <ul class="outcomes-list">
+                    <li>Identify the features and capabilities of popular website builder platforms.</li>
+                    <li>Distinguish between free and paid website builders and their respective advantages and limitations.</li>
+                    <li>Apply website builder tools to create a basic website with customized layout and content.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>1. Features of Website Builders</h3>
+                <p>When selecting a website builder, consider these essential features:</p>
+                <table class="syntax-table">
+                    <tr><th>Feature</th><th>Description</th></tr>
+                    <tr><td>Ease of Use</td><td>A user-friendly interface with intuitive navigation and clear instructions. Look for builders that offer simple workflows for those without technical skills.</td></tr>
+                    <tr><td>Responsive Design</td><td>Templates that automatically adjust to different screen sizes, providing seamless experiences on desktops, tablets, and mobile devices.</td></tr>
+                    <tr><td>Template Variety</td><td>A diverse selection of customizable themes that help create unique websites reflecting brand identity.</td></tr>
+                    <tr><td>Drag-and-Drop Editor</td><td>Allows users to easily arrange elements on pages by simply dragging and dropping, without needing to code.</td></tr>
+                    <tr><td>SEO Tools</td><td>Built-in SEO features such as title tags, meta descriptions, and sitemap generators for improving search visibility.</td></tr>
+                    <tr><td>E-commerce Support</td><td>Features for setting up online stores, including payment processing and inventory management.</td></tr>
+                    <tr><td>Social Integration</td><td>Easy integration of social media buttons and features to enhance engagement and drive traffic.</td></tr>
+                    <tr><td>Scalability</td><td>The ability to grow with your business, upgrading plans or adding features without starting from scratch.</td></tr>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>2. Popular Website Builders</h3>
+
+                <h4>Wix</h4>
+                <p>Wix is one of the most popular website builders, known for its ease of use and extensive customization options:</p>
+                <ul>
+                    <li><strong>Drag-and-Drop Editor:</strong> An intuitive editor for complete freedom in customizing website layouts.</li>
+                    <li><strong>900+ Templates:</strong> Professionally designed templates catering to various industries.</li>
+                    <li><strong>Mobile Optimization:</strong> Automatically optimizes websites for mobile devices.</li>
+                    <li><strong>Built-in SEO:</strong> Customizable meta tags, structured data, and personalized SEO setup checklist.</li>
+                    <li><strong>E-commerce:</strong> Online store setup with inventory management and payment processing.</li>
+                    <li><strong>ADI (Artificial Design Intelligence):</strong> Creates customized websites by asking questions about user needs and generating a site based on responses.</li>
+                    <li><strong>App Market:</strong> Over 500 apps to enhance functionality.</li>
+                </ul>
+
+                <h4>Squarespace</h4>
+                <p>Squarespace is popular among creatives and businesses looking for polished, professional designs:</p>
+                <ul>
+                    <li><strong>High-Quality Templates:</strong> Dozens of attractive, modern templates that are highly curated and visually appealing.</li>
+                    <li><strong>Structured Editor:</strong> Elements snap into predefined sections, making it easier to create cohesive designs.</li>
+                    <li><strong>Rich Image Manager:</strong> Built-in tools for adding, organizing, and editing images.</li>
+                    <li><strong>E-commerce:</strong> Online store features including inventory management, payment processing, and subscriptions.</li>
+                    <li><strong>Built-in SEO Tools:</strong> Optimize websites for search engines without needing plugins.</li>
+                    <li><strong>Analytics:</strong> Detailed analytics for tracking traffic, popular content, sales, and other metrics.</li>
+                    <li><strong>24/7 Support:</strong> Customer support and comprehensive knowledge base.</li>
+                </ul>
+
+                <h4>Weebly</h4>
+                <p>Weebly is known for its simplicity and is particularly suitable for beginners:</p>
+                <ul>
+                    <li><strong>Simple Interface:</strong> Straightforward drag-and-drop interface requiring no coding skills.</li>
+                    <li><strong>50+ Templates:</strong> Professionally designed responsive templates for different industries.</li>
+                    <li><strong>E-commerce:</strong> Robust features for online stores, inventory management, and payment processing.</li>
+                    <li><strong>Mobile Optimization:</strong> Automatic mobile optimization for all websites.</li>
+                    <li><strong>Email Marketing:</strong> Built-in tools for email marketing and promotional materials.</li>
+                    <li><strong>Export Feature:</strong> Unique ability to export your site as a ZIP file for hosting elsewhere.</li>
+                    <li><strong>Analytics:</strong> Site activity statistics including page views and unique visitors, even on free plans.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>3. Website Builder Comparison</h3>
+                <table class="syntax-table">
+                    <tr><th>Feature</th><th>Wix</th><th>Squarespace</th><th>Weebly</th></tr>
+                    <tr><td>Ease of Use</td><td>Beginner-friendly with flexible interface (can be overwhelming)</td><td>Structured editor, intuitive for straightforward projects</td><td>Simple and easy, less flexible than Wix</td></tr>
+                    <tr><td>Templates</td><td>900+ templates (extensive customization)</td><td>~150 high-quality, curated templates</td><td>50+ functional templates</td></tr>
+                    <tr><td>E-commerce</td><td>Robust features for small businesses</td><td>Strong, favored by artists and designers</td><td>Can sell for free, but less advanced</td></tr>
+                    <tr><td>Pricing</td><td>Free plan available; paid from ~$10/month</td><td>No free plan; 14-day trial; from ~$16/month</td><td>Free plan available; most affordable paid plans</td></tr>
+                    <tr><td>Integrations</td><td>500+ apps in marketplace</td><td>~40 integrations (excellent built-in features)</td><td>~350 apps available</td></tr>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>4. Free vs. Paid Website Builders</h3>
+                <table class="syntax-table">
+                    <tr><th>Aspect</th><th>Free Website Builders</th><th>Paid Website Builders</th></tr>
+                    <tr><td>Features</td><td>Limited functionality, restricted storage, features like custom domains and ad removal not available</td><td>Advanced features including e-commerce, SEO tools, and greater customization</td></tr>
+                    <tr><td>Branding</td><td>Display builder's ads and use subdomains (yoursite.freebuilder.com) &mdash; appears less professional</td><td>Custom domain name and no ads for a professional appearance</td></tr>
+                    <tr><td>E-commerce</td><td>Limited or no e-commerce features; may charge transaction fees</td><td>Full e-commerce features for selling products and services</td></tr>
+                    <tr><td>SEO</td><td>Poorer search visibility due to subdomains and limited SEO tools</td><td>Better SEO tools and features for improving search rankings</td></tr>
+                    <tr><td>Support</td><td>Knowledge bases and community forums only</td><td>Live chat, phone support, priority email</td></tr>
+                    <tr><td>Cost</td><td>Free</td><td>Few dollars to hundreds per month depending on features</td></tr>
+                </table>
+
+                <div class="warning-box">
+                    <strong>Limitations of Free Builders:</strong> Free plans have restricted functionality, display the builder's branding, lack custom domains, have poorer SEO visibility, display ads on your site, and may not scale with your business. Transferring your site to another platform is often difficult.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>5. Drag-and-Drop vs. Traditional Coding</h3>
+                <table class="syntax-table">
+                    <tr><th>Aspect</th><th>Traditional Coding</th><th>Drag-and-Drop Builders</th></tr>
+                    <tr><td>Ease of Use</td><td>Requires knowledge of HTML, CSS, JavaScript; higher technical skill needed</td><td>User-friendly interface; no coding needed; accessible to broader audience</td></tr>
+                    <tr><td>Speed</td><td>Time-consuming; each element coded manually</td><td>Build and launch in hours; real-time preview</td></tr>
+                    <tr><td>Customization</td><td>Complete customization and flexibility for unique designs</td><td>Limited to builder's capabilities and template options</td></tr>
+                    <tr><td>Performance</td><td>Optimized code for better performance and SEO</td><td>May generate bloated code affecting speed and SEO</td></tr>
+                    <tr><td>Maintenance</td><td>Developer responsible for updates and security</td><td>Builders handle maintenance and updates automatically</td></tr>
+                    <tr><td>Cost</td><td>More expensive (skilled developers needed)</td><td>Affordable; free or low-cost subscription plans</td></tr>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>6. How to Create a Website Using a Builder</h3>
+                <ol>
+                    <li><strong>Choose a Website Builder:</strong> Select a platform (Wix, Squarespace, or Weebly) based on your needs and skill level.</li>
+                    <li><strong>Pick a Template:</strong> Browse available templates and choose one that fits your design and layout needs. Look for responsive templates.</li>
+                    <li><strong>Customize the Layout:</strong> Use drag-and-drop to add, remove, or rearrange sections. Adjust spacing, margins, colors, fonts, and branding elements.</li>
+                    <li><strong>Add Content:</strong> Use the WYSIWYG editor to format text. Optimize images by resizing and compressing. Embed videos from YouTube or Vimeo.</li>
+                    <li><strong>Configure Navigation:</strong> Set up menus with links to main pages. Organize pages into a clear hierarchy.</li>
+                    <li><strong>Optimize for SEO:</strong> Add page titles and meta descriptions. Use descriptive file names and alt text for images. Create an XML sitemap.</li>
+                    <li><strong>Preview and Publish:</strong> Test on different devices and browsers. Check for broken links. Make final adjustments and publish.</li>
+                    <li><strong>Maintain and Update:</strong> Regularly add new content. Fix broken links. Keep the platform and templates up to date.</li>
+                </ol>
+            </div>
+
+            <div class="section-card">
+                <h3>Knowledge Check</h3>
+                <div class="quiz-section">
+                    <div class="quiz-question">
+                        <p><strong>Question 1:</strong> How many templates does Wix offer?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q1" value="a"> 50+</label></li>
+                            <li><label><input type="radio" name="q1" value="b"> 150+</label></li>
+                            <li><label><input type="radio" name="q1" value="c"> 500+</label></li>
+                            <li><label><input type="radio" name="q1" value="d"> 900+</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q1', 'd')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 2:</strong> Which website builder has a unique feature to export your site as a ZIP file?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q2" value="a"> Wix</label></li>
+                            <li><label><input type="radio" name="q2" value="b"> Squarespace</label></li>
+                            <li><label><input type="radio" name="q2" value="c"> Weebly</label></li>
+                            <li><label><input type="radio" name="q2" value="d"> WordPress</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q2', 'c')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 3:</strong> What is Wix ADI?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q3" value="a"> A database tool</label></li>
+                            <li><label><input type="radio" name="q3" value="b"> Artificial Design Intelligence that creates customized sites</label></li>
+                            <li><label><input type="radio" name="q3" value="c"> An analytics dashboard</label></li>
+                            <li><label><input type="radio" name="q3" value="d"> A domain registration service</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q3', 'b')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 4:</strong> Which builder does NOT have a free plan?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q4" value="a"> Wix</label></li>
+                            <li><label><input type="radio" name="q4" value="b"> Squarespace</label></li>
+                            <li><label><input type="radio" name="q4" value="c"> Weebly</label></li>
+                            <li><label><input type="radio" name="q4" value="d"> All have free plans</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q4', 'b')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 5:</strong> What is a key disadvantage of drag-and-drop builders compared to coding?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q5" value="a"> They're more expensive</label></li>
+                            <li><label><input type="radio" name="q5" value="b"> They're harder to use</label></li>
+                            <li><label><input type="radio" name="q5" value="c"> They may generate bloated code affecting performance</label></li>
+                            <li><label><input type="radio" name="q5" value="d"> They don't support images</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q5', 'c')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Summary</h3>
+                <ul class="summary-list">
+                    <li>Website builders provide <strong>drag-and-drop interfaces</strong> and <strong>pre-designed templates</strong> for creating sites without coding.</li>
+                    <li><strong>Wix</strong> offers 900+ templates, ADI, and 500+ apps; <strong>Squarespace</strong> offers ~150 high-quality templates with built-in features; <strong>Weebly</strong> offers 50+ templates with a simple interface.</li>
+                    <li><strong>Free builders</strong> have limited features, display ads, and use subdomains; <strong>paid builders</strong> offer custom domains, advanced features, and better SEO.</li>
+                    <li><strong>Traditional coding</strong> offers complete customization and better performance, while <strong>drag-and-drop</strong> is faster, easier, and more affordable.</li>
+                    <li>Creating a website involves choosing a builder, picking a template, customizing layout, adding content, configuring navigation, optimizing for SEO, and publishing.</li>
+                </ul>
+            </div>
+            <nav class="lesson-nav">
+                <a href="lesson9-cms.html">&larr; Previous: CMS</a>
+                <a href="lesson11-cloud-computing.html">Next: Cloud Computing &rarr;</a>
+            </nav>
+        </div>
+    </main>
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo"><span class="logo-icon">◈</span><span>ELEC 2 Learning Platform</span></div>
+                    <p>An interactive learning platform for Web Design, designed to support BSIT and ACT students in developing strong web design foundations.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column"><h4>Course</h4><ul><li><a href="../syllabus.html">Web Design Syllabus</a></li></ul></div>
+                    <div class="footer-column"><h4>Resources</h4><ul><li><a href="#">Lecture Notes</a></li><li><a href="#">Web Design Standards</a></li><li><a href="#">Reference Materials</a></li></ul></div>
+                    <div class="footer-column"><h4>Contact Instructor</h4><ul><li><strong>Jastine M. Gatdula</strong></li><li>College Instructor</li><li><a href="mailto:jgatdula@hccci.edu.ph">jgatdula@hccci.edu.ph</a></li><li>Campus: Surallah</li><li>Consultation: Friday 7AM-2:30PM</li></ul></div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div>
+                <div class="footer-meta"><span>Academic Year 2025-2026 | Second Semester</span></div>
+            </div>
+        </div>
+    </footer>
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        Back to Top
+    </button>
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

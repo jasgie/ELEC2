@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson XIV: Legal and Ethical Considerations - ELEC 2 Web Design</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><span class="logo-icon">◈</span></div>
+                <div class="system-title"><h1>ELEC 2 Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Course</a></li>
+                    <li><a href="../syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson XIV</span>
+                    <h2>Legal and Ethical Considerations in Web Design</h2>
+                    <p>Understand copyright laws, privacy policies, accessibility standards (ADA/WCAG), ethical design practices, and how to integrate legal compliance into your web projects.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);" onmouseover="this.style.background='#2c5282'; this.style.borderColor='#2c5282'" onmouseout="this.style.background='#1a365d'; this.style.borderColor='#1a365d'">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+    <main class="lesson-content">
+        <div class="container">
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="lesson13-multimedia.html">&larr; Previous: Multimedia</a></div>
+                <div class="nav-group"><a href="lesson15-analytics.html">Next: Analytics &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>Web designers must understand the legal and ethical frameworks that govern online content and digital interactions. This lesson covers copyright laws, privacy policies, accessibility standards, ethical considerations, and best practices for integrating legal compliance into web design projects.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <ul class="outcomes-list">
+                    <li>Identify the key legal considerations in web design, including copyright, privacy policies, and accessibility standards.</li>
+                    <li>Explain the ethical considerations involved in web design, such as user data protection and responsible design.</li>
+                    <li>Evaluate a website for compliance with legal and ethical standards, recommending improvements as needed.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>1. Copyright Laws</h3>
+                <div class="lesson-image-container">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Copyright.svg/200px-Copyright.svg.png" alt="Copyright symbol" loading="lazy" style="max-height:150px;">
+                    <p class="image-caption">Figure 14.1: The Copyright Symbol &copy; &mdash; protects original creative works and intellectual property (Public Domain, Wikimedia Commons)</p>
+                </div>
+                <p><strong>Copyright</strong> is a legal protection that gives the creator of an original work exclusive rights to its use and distribution. In web design, copyright applies to:</p>
+                <ul>
+                    <li><strong>Text Content:</strong> Articles, blog posts, product descriptions, and all written content is protected by copyright.</li>
+                    <li><strong>Images and Graphics:</strong> Photographs, illustrations, icons, and other visual elements.</li>
+                    <li><strong>Code:</strong> HTML, CSS, JavaScript, and other code can be copyrighted.</li>
+                    <li><strong>Audio and Video:</strong> Music, sound effects, videos, and other multimedia content.</li>
+                    <li><strong>Fonts:</strong> Many fonts are licensed and cannot be used without permission or payment.</li>
+                </ul>
+
+                <h4>Avoiding Copyright Infringement</h4>
+                <ul>
+                    <li><strong>Use Licensed Content:</strong> Purchase licenses for images, fonts, and other assets from legitimate sources.</li>
+                    <li><strong>Creative Commons:</strong> Use content with Creative Commons licenses, following the specific terms (attribution, non-commercial, etc.).</li>
+                <div class="lesson-image-container">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Cc.logo.circle.svg/200px-Cc.logo.circle.svg.png" alt="Creative Commons logo" loading="lazy" style="max-height:120px;">
+                    <p class="image-caption">Figure 14.2: Creative Commons &mdash; a flexible licensing system that lets creators share their work legally (Wikimedia Commons)</p>
+                </div>
+                    <li><strong>Stock Resources:</strong> Use reputable stock image and media platforms (Unsplash, Pexels, Pixabay for free; Shutterstock, Getty for premium).</li>
+                    <li><strong>Create Original Content:</strong> Produce your own images, text, and media whenever possible.</li>
+                    <li><strong>Attribute Properly:</strong> Always credit creators when required by the license terms.</li>
+                    <li><strong>Fair Use:</strong> Understand fair use provisions for commentary, criticism, education, and parody &mdash; but be cautious as fair use has specific legal criteria.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>2. Privacy Policies</h3>
+                <p>Privacy policies are legal documents that disclose how a website collects, uses, stores, and protects user data. Key regulations include:</p>
+
+                <h4>General Data Protection Regulation (GDPR)</h4>
+                <ul>
+                    <li>Applies to organizations handling data of EU residents, regardless of where the organization is located.</li>
+                    <li>Requires explicit consent before collecting personal data.</li>
+                    <li>Users have the right to access, correct, and delete their data ("right to be forgotten").</li>
+                    <li>Data breaches must be reported within 72 hours.</li>
+                    <li>Violations can result in fines up to &euro;20 million or 4% of annual global revenue.</li>
+                </ul>
+
+                <h4>California Consumer Privacy Act (CCPA)</h4>
+                <ul>
+                    <li>Applies to businesses serving California residents that meet specific revenue or data thresholds.</li>
+                    <li>Gives consumers the right to know what data is collected and how it's used.</li>
+                    <li>Consumers can request deletion of their personal data.</li>
+                    <li>Consumers can opt out of the sale of their personal information.</li>
+                    <li>Businesses must provide a "Do Not Sell My Personal Information" link.</li>
+                </ul>
+
+                <h4>Integrating Privacy Policies</h4>
+                <ol>
+                    <li>Draft a comprehensive privacy policy that clearly explains data collection and usage practices.</li>
+                    <li>Include a cookie consent banner that allows users to accept or decline non-essential cookies.</li>
+                    <li>Provide clear opt-in mechanisms for marketing communications.</li>
+                    <li>Implement data deletion request processes.</li>
+                    <li>Regularly review and update the privacy policy to reflect changes in practices or regulations.</li>
+                </ol>
+            </div>
+
+            <div class="section-card">
+                <h3>3. Accessibility Standards</h3>
+                <p>Accessibility standards ensure websites are usable by people with disabilities:</p>
+
+                <h4>Americans with Disabilities Act (ADA)</h4>
+                <ul>
+                    <li>Requires businesses to provide equal access to goods and services, extending to websites.</li>
+                    <li>No specific technical standards defined, but courts reference WCAG as the benchmark.</li>
+                    <li>Applies to places of "public accommodation" &mdash; increasingly interpreted to include websites.</li>
+                </ul>
+
+                <h4>Web Content Accessibility Guidelines (WCAG)</h4>
+                <p>WCAG provides specific, testable criteria organized under four principles (POUR):</p>
+                <table class="syntax-table">
+                    <tr><th>Principle</th><th>Description</th><th>Examples</th></tr>
+                    <tr><td>Perceivable</td><td>Information must be presentable to users in ways they can perceive.</td><td>Alt text for images, captions for videos, sufficient color contrast.</td></tr>
+                    <tr><td>Operable</td><td>Interface components must be operable by all users.</td><td>Keyboard navigation, enough time to read content, no seizure-triggering content.</td></tr>
+                    <tr><td>Understandable</td><td>Information and operation must be understandable.</td><td>Readable text, predictable navigation, clear error messages.</td></tr>
+                    <tr><td>Robust</td><td>Content must be robust enough for diverse user agents and assistive technologies.</td><td>Valid HTML, ARIA labels, compatible with screen readers.</td></tr>
+                </table>
+
+                <table class="syntax-table">
+                    <tr><th>Standard</th><th>Scope</th><th>Key Requirements</th></tr>
+                    <tr><td>ADA</td><td>U.S. law for equal access</td><td>Equal access to goods/services, references WCAG</td></tr>
+                    <tr><td>WCAG</td><td>International guidelines</td><td>Perceivable, Operable, Understandable, Robust (POUR)</td></tr>
+                    <tr><td>Section 508</td><td>U.S. federal agencies</td><td>Federal websites must be accessible; aligns with WCAG 2.0 AA</td></tr>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>4. Ethical Considerations</h3>
+                <p>Beyond legal compliance, web designers have ethical responsibilities:</p>
+
+                <h4>User Data Protection</h4>
+                <ul>
+                    <li>Collect only the data you actually need (data minimization).</li>
+                    <li>Be transparent about what data you collect and why.</li>
+                    <li>Store data securely using encryption and access controls.</li>
+                    <li>Never sell or share user data without explicit consent.</li>
+                    <li>Implement proper data retention and deletion policies.</li>
+                </ul>
+
+                <h4>Transparency</h4>
+                <ul>
+                    <li>Clearly disclose sponsored content and advertisements.</li>
+                    <li>Be honest about product capabilities and limitations.</li>
+                    <li>Provide clear terms of service and privacy policies in plain language.</li>
+                    <li>Avoid deceptive design patterns (dark patterns) that manipulate users.</li>
+                </ul>
+
+                <h4>Responsible Design</h4>
+                <ul>
+                    <li>Avoid addictive design patterns that exploit psychological vulnerabilities.</li>
+                    <li>Design for inclusivity &mdash; consider diverse users across age, ability, culture, and technology access.</li>
+                    <li>Prioritize user well-being over engagement metrics.</li>
+                    <li>Consider the environmental impact of your design choices (image sizes, server requests).</li>
+                </ul>
+
+                <table class="syntax-table">
+                    <tr><th>Ethical Area</th><th>Focus</th><th>Actions</th></tr>
+                    <tr><td>Data Protection</td><td>Safeguarding user information</td><td>Encryption, minimal collection, secure storage, deletion policies</td></tr>
+                    <tr><td>Transparency</td><td>Honest communication</td><td>Clear disclosures, plain language policies, no dark patterns</td></tr>
+                    <tr><td>Responsible Design</td><td>User-centered ethics</td><td>Inclusive design, avoid manipulation, prioritize well-being</td></tr>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>5. Design Best Practices for Compliance</h3>
+                <ol>
+                    <li><strong>Conduct an accessibility audit</strong> of your website using tools like WAVE, Axe, or Lighthouse.</li>
+                    <li><strong>Implement a clear privacy policy</strong> and cookie consent mechanism.</li>
+                    <li><strong>Use properly licensed content</strong> &mdash; keep a record of all licenses and attributions.</li>
+                    <li><strong>Test with screen readers</strong> and keyboard-only navigation.</li>
+                    <li><strong>Review regularly</strong> as laws and standards evolve.</li>
+                    <li><strong>Document compliance efforts</strong> for legal protection.</li>
+                </ol>
+            </div>
+
+            <div class="section-card">
+                <h3>Knowledge Check</h3>
+                <div class="quiz-section">
+                    <div class="quiz-question">
+                        <p><strong>Question 1:</strong> What does WCAG stand for?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q1" value="a"> Web Content Access Guide</label></li>
+                            <li><label><input type="radio" name="q1" value="b"> Web Content Accessibility Guidelines</label></li>
+                            <li><label><input type="radio" name="q1" value="c"> Website Code and Architecture Guide</label></li>
+                            <li><label><input type="radio" name="q1" value="d"> World Computer Accessibility Group</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q1', 'b')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 2:</strong> How quickly must GDPR data breaches be reported?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q2" value="a"> 24 hours</label></li>
+                            <li><label><input type="radio" name="q2" value="b"> 48 hours</label></li>
+                            <li><label><input type="radio" name="q2" value="c"> 72 hours</label></li>
+                            <li><label><input type="radio" name="q2" value="d"> One week</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q2', 'c')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 3:</strong> What is the maximum GDPR fine?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q3" value="a"> $1 million</label></li>
+                            <li><label><input type="radio" name="q3" value="b"> $10 million</label></li>
+                            <li><label><input type="radio" name="q3" value="c"> €20 million or 4% of annual global revenue</label></li>
+                            <li><label><input type="radio" name="q3" value="d"> €5 million</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q3', 'c')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 4:</strong> Which WCAG principle states that interface components must be operable by all users?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q4" value="a"> Perceivable</label></li>
+                            <li><label><input type="radio" name="q4" value="b"> Operable</label></li>
+                            <li><label><input type="radio" name="q4" value="c"> Understandable</label></li>
+                            <li><label><input type="radio" name="q4" value="d"> Robust</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q4', 'b')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 5:</strong> What is a 'dark pattern' in web design?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q5" value="a"> A dark color scheme</label></li>
+                            <li><label><input type="radio" name="q5" value="b"> A design that manipulates users into unintended actions</label></li>
+                            <li><label><input type="radio" name="q5" value="c"> A night mode feature</label></li>
+                            <li><label><input type="radio" name="q5" value="d"> An error in the CSS</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q5', 'b')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Summary</h3>
+                <ul class="summary-list">
+                    <li><strong>Copyright</strong> protects original creative works; use licensed, Creative Commons, or original content to avoid infringement.</li>
+                    <li><strong>GDPR</strong> and <strong>CCPA</strong> govern data privacy; require explicit consent, data access rights, and secure data handling.</li>
+                    <li><strong>Accessibility standards</strong> (ADA, WCAG, Section 508) ensure websites are usable by people with disabilities, following the POUR principles.</li>
+                    <li><strong>Ethical design</strong> includes data protection, transparency, and responsible design practices.</li>
+                    <li>Compliance requires regular audits, proper licensing, privacy policies, and documentation.</li>
+                </ul>
+            </div>
+            <nav class="lesson-nav">
+                <a href="lesson13-multimedia.html">&larr; Previous: Multimedia</a>
+                <a href="lesson15-analytics.html">Next: Analytics &rarr;</a>
+            </nav>
+        </div>
+    </main>
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo"><span class="logo-icon">◈</span><span>ELEC 2 Learning Platform</span></div>
+                    <p>An interactive learning platform for Web Design, designed to support BSIT and ACT students in developing strong web design foundations.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column"><h4>Course</h4><ul><li><a href="../syllabus.html">Web Design Syllabus</a></li></ul></div>
+                    <div class="footer-column"><h4>Resources</h4><ul><li><a href="#">Lecture Notes</a></li><li><a href="#">Web Design Standards</a></li><li><a href="#">Reference Materials</a></li></ul></div>
+                    <div class="footer-column"><h4>Contact Instructor</h4><ul><li><strong>Jastine M. Gatdula</strong></li><li>College Instructor</li><li><a href="mailto:jgatdula@hccci.edu.ph">jgatdula@hccci.edu.ph</a></li><li>Campus: Surallah</li><li>Consultation: Friday 7AM-2:30PM</li></ul></div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div>
+                <div class="footer-meta"><span>Academic Year 2025-2026 | Second Semester</span></div>
+            </div>
+        </div>
+    </footer>
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        Back to Top
+    </button>
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

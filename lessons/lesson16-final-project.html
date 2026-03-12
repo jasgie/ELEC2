@@ -1,0 +1,226 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson XVI: Final Project - ELEC 2 Web Design</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><span class="logo-icon">◈</span></div>
+                <div class="system-title"><h1>ELEC 2 Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Course</a></li>
+                    <li><a href="../syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson XVI</span>
+                    <h2>Final Project &amp; Course Review</h2>
+                    <p>Apply everything you have learned throughout the course by designing and developing a complete, professional website as your final project.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);" onmouseover="this.style.background='#2c5282'; this.style.borderColor='#2c5282'" onmouseout="this.style.background='#1a365d'; this.style.borderColor='#1a365d'">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+    <main class="lesson-content">
+        <div class="container">
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="lesson15-analytics.html">&larr; Previous: Analytics</a></div>
+                <div class="nav-group"><a href="../syllabus.html">Back to Syllabus &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Course Final Project</h3>
+                <div class="lesson-image-container">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Agile_Project_Management_by_Planbox.png/500px-Agile_Project_Management_by_Planbox.png" alt="Project Management workflow" loading="lazy" style="max-height:350px;" onerror="this.style.display='none'">
+                    <p class="image-caption">Figure 16.1: Project Management Workflow &mdash; planning, designing, developing, testing, and deploying (CC BY-SA 3.0, Wikimedia Commons)</p>
+                </div>
+                <p>The final project is a culminating activity where you will apply all the skills and knowledge gained throughout this course. You will design, develop, and present a complete website that demonstrates your understanding of web design principles, tools, and best practices.</p>
+                <div class="info-box">
+                    <strong>Project Goal:</strong> Create a professional, fully functional website that showcases your skills in web design, including layout, color theory, typography, multimedia, accessibility, SEO, and user experience design.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Project Requirements</h3>
+                <p>Your final project website must incorporate the following elements:</p>
+
+                <h4>Design Requirements</h4>
+                <ul>
+                    <li>Professional layout following web design principles (visual hierarchy, balance, simplicity).</li>
+                    <li>Cohesive color scheme aligned with the website's purpose and brand identity.</li>
+                    <li>Proper typography with clear hierarchy (headings, body text, captions).</li>
+                    <li>Responsive design that works on desktop, tablet, and mobile devices.</li>
+                    <li>Consistent navigation across all pages.</li>
+                </ul>
+
+                <h4>Content Requirements</h4>
+                <ul>
+                    <li>Minimum of 5 pages (Home, About, Services/Products, Gallery/Portfolio, Contact).</li>
+                    <li>Multimedia integration (images, video, or audio elements).</li>
+                    <li>Well-written, original content appropriate to the website's theme.</li>
+                    <li>Properly optimized images (compressed, appropriate formats, alt text).</li>
+                </ul>
+
+                <h4>Technical Requirements</h4>
+                <ul>
+                    <li>Valid HTML5 and CSS3 code.</li>
+                    <li>SEO optimization (meta tags, descriptive titles, clean URLs).</li>
+                    <li>Accessibility compliance (alt text, keyboard navigation, color contrast).</li>
+                    <li>Fast page loading (optimized images and clean code).</li>
+                    <li>Privacy policy page (if collecting any user data).</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Suggested Project Topics</h3>
+                <p>Choose a topic that interests you. Here are some suggestions:</p>
+                <table class="syntax-table">
+                    <tr><th>Category</th><th>Examples</th></tr>
+                    <tr><td>Business Website</td><td>Local restaurant, bakery, salon, gym, repair shop, consulting firm</td></tr>
+                    <tr><td>Portfolio Website</td><td>Photography portfolio, graphic design showcase, freelancer portfolio</td></tr>
+                    <tr><td>E-Commerce Website</td><td>Online clothing store, handmade crafts, digital products, bookstore</td></tr>
+                    <tr><td>Educational Website</td><td>Online courses platform, tutoring service, educational blog</td></tr>
+                    <tr><td>Non-Profit Website</td><td>Charity organization, community group, environmental cause</td></tr>
+                    <tr><td>Event Website</td><td>Wedding page, conference, festival, community event</td></tr>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>Project Timeline</h3>
+                <table class="syntax-table">
+                    <tr><th>Phase</th><th>Activity</th><th>Deliverable</th></tr>
+                    <tr><td>Week 1</td><td>Planning &amp; Research</td><td>Project proposal, sitemap, wireframes</td></tr>
+                    <tr><td>Week 2</td><td>Design &amp; Layout</td><td>Visual design mockups, color/typography choices</td></tr>
+                    <tr><td>Week 3</td><td>Development</td><td>HTML/CSS implementation, responsive design</td></tr>
+                    <tr><td>Week 4</td><td>Content &amp; Multimedia</td><td>Final content, images, videos, multimedia integration</td></tr>
+                    <tr><td>Week 5</td><td>Testing &amp; Optimization</td><td>Bug fixes, SEO, accessibility audit, performance optimization</td></tr>
+                    <tr><td>Week 6</td><td>Presentation &amp; Submission</td><td>Final project presentation, documentation</td></tr>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>Evaluation Rubric</h3>
+                <table class="syntax-table">
+                    <tr><th>Criteria</th><th>Weight</th><th>Description</th></tr>
+                    <tr><td>Design Quality</td><td>25%</td><td>Visual appeal, layout, color harmony, typography, consistency</td></tr>
+                    <tr><td>Content Quality</td><td>20%</td><td>Relevance, originality, multimedia integration, writing quality</td></tr>
+                    <tr><td>Technical Implementation</td><td>25%</td><td>Code quality, responsiveness, SEO, performance, functionality</td></tr>
+                    <tr><td>Accessibility &amp; Compliance</td><td>15%</td><td>WCAG compliance, alt text, keyboard navigation, privacy policy</td></tr>
+                    <tr><td>Presentation</td><td>15%</td><td>Project demonstration, documentation, ability to explain design decisions</td></tr>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>Project Checklist</h3>
+                <p>Use this checklist before submitting your final project:</p>
+                <ul>
+                    <li>&square; Website has a clear purpose and target audience</li>
+                    <li>&square; Minimum 5 pages with consistent navigation</li>
+                    <li>&square; Responsive design tested on mobile, tablet, and desktop</li>
+                    <li>&square; Color scheme is cohesive and accessible (contrast ratios meet WCAG)</li>
+                    <li>&square; Typography hierarchy is clear and readable</li>
+                    <li>&square; All images have alt text and are optimized</li>
+                    <li>&square; Meta tags (title, description) are present on all pages</li>
+                    <li>&square; Website can be navigated using keyboard only</li>
+                    <li>&square; Pages load within 3 seconds</li>
+                    <li>&square; All content is original or properly licensed/attributed</li>
+                    <li>&square; HTML and CSS are valid (checked with W3C validators)</li>
+                    <li>&square; Website includes multimedia elements (images, video, or audio)</li>
+                    <li>&square; Contact page or form is functional</li>
+                    <li>&square; Privacy policy included (if applicable)</li>
+                    <li>&square; Cross-browser testing completed (Chrome, Firefox, Safari, Edge)</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Course Review: Key Concepts</h3>
+                <p>Before your final project, review these key concepts from each lesson:</p>
+                <table class="syntax-table">
+                    <tr><th>Lesson</th><th>Key Takeaway</th></tr>
+                    <tr><td>1. The Internet</td><td>Understanding how the internet works, protocols, and web browsers</td></tr>
+                    <tr><td>2. Data Communication</td><td>Network types, transmission media, and how data travels</td></tr>
+                    <tr><td>3. Internet Security</td><td>Cybersecurity threats and protective measures</td></tr>
+                    <tr><td>4. E-Commerce</td><td>Business models and payment systems for online commerce</td></tr>
+                    <tr><td>5. Social Media</td><td>Leveraging social platforms for web presence</td></tr>
+                    <tr><td>6. SEO</td><td>Keywords, backlinks, meta tags, and ranking strategies</td></tr>
+                    <tr><td>7. UX Design</td><td>Usability, accessibility, and visual hierarchy</td></tr>
+                    <tr><td>8. Web Design Principles</td><td>Color theory, typography, layout, and navigation</td></tr>
+                    <tr><td>9. CMS</td><td>WordPress, Joomla, Drupal for website management</td></tr>
+                    <tr><td>10. Website Builders</td><td>Wix, Squarespace, Weebly for code-free web design</td></tr>
+                    <tr><td>11. Cloud Computing</td><td>SaaS, IaaS, PaaS and cloud hosting</td></tr>
+                    <tr><td>12. Digital Photography</td><td>Aperture, shutter speed, ISO, and photography genres</td></tr>
+                    <tr><td>13. Multimedia</td><td>Integrating text, images, audio, video, and animation</td></tr>
+                    <tr><td>14. Legal &amp; Ethics</td><td>Copyright, privacy, accessibility, and ethical design</td></tr>
+                    <tr><td>15. Analytics</td><td>Tracking performance and data-driven optimization</td></tr>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>Final Examination</h3>
+                <p>The final examination will cover all topics discussed throughout the semester. The exam format includes:</p>
+                <ul>
+                    <li><strong>Multiple Choice:</strong> Questions covering key concepts from all 15 lessons.</li>
+                    <li><strong>Short Answer:</strong> Questions requiring brief explanations of web design concepts and principles.</li>
+                    <li><strong>Practical Application:</strong> Scenario-based questions where you apply your knowledge to solve web design problems.</li>
+                </ul>
+                <div class="info-box">
+                    <strong>Study Tips:</strong> Review the summary sections of each lesson, practice with the knowledge check quizzes, and make sure you can explain key concepts in your own words. Focus on understanding the "why" behind each principle, not just memorizing facts.
+                </div>
+            </div>
+            <nav class="lesson-nav">
+                <a href="lesson15-analytics.html">&larr; Previous: Analytics</a>
+                <a href="../syllabus.html">Back to Syllabus &rarr;</a>
+            </nav>
+        </div>
+    </main>
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo"><span class="logo-icon">◈</span><span>ELEC 2 Learning Platform</span></div>
+                    <p>An interactive learning platform for Web Design, designed to support BSIT and ACT students in developing strong web design foundations.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column"><h4>Course</h4><ul><li><a href="../syllabus.html">Web Design Syllabus</a></li></ul></div>
+                    <div class="footer-column"><h4>Resources</h4><ul><li><a href="#">Lecture Notes</a></li><li><a href="#">Web Design Standards</a></li><li><a href="#">Reference Materials</a></li></ul></div>
+                    <div class="footer-column"><h4>Contact Instructor</h4><ul><li><strong>Jastine M. Gatdula</strong></li><li>College Instructor</li><li><a href="mailto:jgatdula@hccci.edu.ph">jgatdula@hccci.edu.ph</a></li><li>Campus: Surallah</li><li>Consultation: Friday 7AM-2:30PM</li></ul></div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div>
+                <div class="footer-meta"><span>Academic Year 2025-2026 | Second Semester</span></div>
+            </div>
+        </div>
+    </footer>
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        Back to Top
+    </button>
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

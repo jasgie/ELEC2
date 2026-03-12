@@ -1,0 +1,283 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson IX: Content Management Systems - ELEC 2 Web Design</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><span class="logo-icon">◈</span></div>
+                <div class="system-title"><h1>ELEC 2 Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Course</a></li>
+                    <li><a href="../syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson IX</span>
+                    <h2>Content Management Systems (CMS)</h2>
+                    <p>Explore popular CMS platforms including WordPress, Joomla, and Drupal, and learn how to leverage them for effective website creation and management.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);" onmouseover="this.style.background='#2c5282'; this.style.borderColor='#2c5282'" onmouseout="this.style.background='#1a365d'; this.style.borderColor='#1a365d'">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+    <main class="lesson-content">
+        <div class="container">
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="lesson8-web-design-principles.html">&larr; Previous: Web Design Principles</a></div>
+                <div class="nav-group"><a href="lesson10-website-builders.html">Next: Website Builders &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <div class="lesson-image-container">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/WordPress_blue_logo.svg/200px-WordPress_blue_logo.svg.png" alt="WordPress Logo" loading="lazy" style="max-height:150px;">
+                    <p class="image-caption">Figure 9.1: WordPress &mdash; the most popular CMS, powering over 40% of the web (GPL, Wikimedia Commons)</p>
+                </div>
+
+                <p>A Content Management System (CMS) is a software application that allows users to create, manage, and modify content on a website without needing specialized technical knowledge. CMS platforms have democratized web development, enabling non-developers to build and maintain professional websites.</p>
+                <div class="info-box">
+                    <strong>Market Dominance:</strong> WordPress alone powers over 43% of all websites on the internet, making CMS knowledge essential for any web professional.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <ul class="outcomes-list">
+                    <li>Identify the features and functionalities of major CMS platforms such as WordPress, Joomla, and Drupal.</li>
+                    <li>Explain how CMS platforms facilitate content creation, management, and optimization for search engines.</li>
+                    <li>Apply knowledge to set up and manage a basic website using a CMS platform.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>1. WordPress</h3>
+                <p><strong>WordPress</strong> is the most widely used CMS, powering over 43% of all websites globally. It offers:</p>
+                <ul>
+                    <li><strong>Intuitive Dashboard:</strong> A user-friendly admin interface for managing content, media, themes, and plugins.</li>
+                    <li><strong>Extensive Plugin Ecosystem:</strong> Over 50,000 plugins available to add virtually any functionality &mdash; from e-commerce to SEO to security.</li>
+                    <li><strong>Multilingual Support:</strong> Built-in support for multiple languages and numerous translation plugins available.</li>
+                    <li><strong>Security:</strong> Regular security updates and a large community that quickly identifies and addresses vulnerabilities.</li>
+                    <li><strong>Theme System:</strong> Thousands of free and premium themes for customizable design without coding.</li>
+                    <li><strong>Community:</strong> One of the largest open-source communities providing support, documentation, and resources.</li>
+                </ul>
+
+                <h4>Setting Up WordPress</h4>
+                <ol>
+                    <li>Choose a hosting provider that supports WordPress (many offer one-click installation).</li>
+                    <li>Install WordPress through the hosting control panel.</li>
+                    <li>Select and customize a theme that fits your design needs.</li>
+                    <li>Install essential plugins (SEO, security, caching, contact forms).</li>
+                    <li>Create pages and posts, set up navigation menus.</li>
+                    <li>Configure settings (permalinks, reading/writing preferences, user roles).</li>
+                </ol>
+            </div>
+
+            <div class="section-card">
+                <h3>2. Joomla</h3>
+                <p><strong>Joomla</strong> is a powerful CMS known for its flexibility and extensibility:</p>
+                <ul>
+                    <li><strong>Three-Tier Article System:</strong> Content is organized into sections, categories, and articles, providing sophisticated content management.</li>
+                    <li><strong>WYSIWYG Editor:</strong> Built-in visual editor for content creation without coding knowledge.</li>
+                    <li><strong>Extensions:</strong> Over 9,400 extensions available for adding functionality.</li>
+                    <li><strong>User Management:</strong> Advanced user access control with multiple permission levels.</li>
+                    <li><strong>Multilingual:</strong> Built-in multilingual support without additional extensions.</li>
+                </ul>
+
+                <h4>Setting Up Joomla</h4>
+                <ol>
+                    <li>Download Joomla from the official website or use hosting one-click install.</li>
+                    <li>Configure the database and site settings during installation.</li>
+                    <li>Choose and install a template for your design.</li>
+                    <li>Create content using the article management system.</li>
+                    <li>Set up menus and modules for navigation and layout.</li>
+                    <li>Install extensions for additional functionality as needed.</li>
+                </ol>
+            </div>
+
+            <div class="section-card">
+                <h3>3. Drupal</h3>
+                <p><strong>Drupal</strong> is a highly flexible CMS known for its robust architecture and security:</p>
+                <ul>
+                    <li><strong>Modularity:</strong> Build websites by combining modules that add specific features and functionality.</li>
+                    <li><strong>Extensive Module Library:</strong> Over 50,000 contributed modules available.</li>
+                    <li><strong>Security Team:</strong> Dedicated security team that proactively identifies and addresses vulnerabilities.</li>
+                    <li><strong>Multilingual:</strong> Support for over 100 languages with robust translation management.</li>
+                    <li><strong>Scalability:</strong> Drupal 10 is designed for large-scale websites and enterprise applications.</li>
+                </ul>
+
+                <h4>Setting Up Drupal</h4>
+                <ol>
+                    <li>Download Drupal from the official website and set up on your server.</li>
+                    <li>Run the installation wizard to configure database and site settings.</li>
+                    <li>Select a distribution or install a theme for your design.</li>
+                    <li>Enable and configure modules for desired functionality.</li>
+                    <li>Create content types and configure display settings.</li>
+                    <li>Set up user roles and permissions for content management.</li>
+                </ol>
+            </div>
+
+            <div class="section-card">
+                <h3>4. CMS Benefits</h3>
+                <ul>
+                    <li><strong>User-Friendly Tools:</strong> Intuitive interfaces that allow non-technical users to manage website content.</li>
+                    <li><strong>Templates and Themes:</strong> Pre-designed layouts that can be customized to create professional-looking websites.</li>
+                    <li><strong>Content Management:</strong> Easy creation, editing, organizing, and publishing of content.</li>
+                    <li><strong>Collaboration:</strong> Multiple users can work on the website simultaneously with different permission levels.</li>
+                    <li><strong>SEO Tools:</strong> Built-in or plugin-based SEO features for optimizing content and improving search rankings.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>5. SEO Through CMS</h3>
+                <p>CMS platforms provide powerful SEO capabilities:</p>
+                <ul>
+                    <li><strong>Customizable Elements:</strong> Easy editing of title tags, meta descriptions, URL slugs, and header tags.</li>
+                    <li><strong>Internal Linking:</strong> Tools for creating and managing internal links to improve site structure and navigation.</li>
+                    <li><strong>Mobile-Friendly:</strong> Responsive themes that automatically adapt to different screen sizes.</li>
+                    <li><strong>SEO Plugins:</strong> Dedicated plugins (like Yoast SEO for WordPress) that guide content optimization with real-time recommendations.</li>
+                    <li><strong>XML Sitemaps:</strong> Automatic generation of sitemaps for search engine indexing.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>6. CMS Comparison</h3>
+                <table class="syntax-table">
+                    <tr><th>Feature</th><th>WordPress</th><th>Joomla</th><th>Drupal</th></tr>
+                    <tr><td>Ease of Use</td><td>Very beginner-friendly</td><td>Moderate learning curve</td><td>Steepest learning curve</td></tr>
+                    <tr><td>Flexibility</td><td>Highly flexible with plugins</td><td>Very flexible</td><td>Most flexible and customizable</td></tr>
+                    <tr><td>Security</td><td>Good with plugins</td><td>Good built-in security</td><td>Excellent (dedicated security team)</td></tr>
+                    <tr><td>Scalability</td><td>Good for most sites</td><td>Good for medium to large sites</td><td>Best for large-scale enterprise sites</td></tr>
+                    <tr><td>Community</td><td>Largest community</td><td>Active community</td><td>Strong developer community</td></tr>
+                    <tr><td>Best For</td><td>Blogs, small-medium businesses</td><td>Community sites, e-commerce</td><td>Enterprise, government, large sites</td></tr>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>Knowledge Check</h3>
+                <div class="quiz-section">
+                    <div class="quiz-question">
+                        <p><strong>Question 1:</strong> What percentage of websites does WordPress power?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q1" value="a"> 23%</label></li>
+                            <li><label><input type="radio" name="q1" value="b"> 33%</label></li>
+                            <li><label><input type="radio" name="q1" value="c"> 43%</label></li>
+                            <li><label><input type="radio" name="q1" value="d"> 53%</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q1', 'c')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 2:</strong> Which CMS is known for its dedicated security team?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q2" value="a"> WordPress</label></li>
+                            <li><label><input type="radio" name="q2" value="b"> Joomla</label></li>
+                            <li><label><input type="radio" name="q2" value="c"> Squarespace</label></li>
+                            <li><label><input type="radio" name="q2" value="d"> Drupal</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q2', 'd')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 3:</strong> How many plugins are available for WordPress?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q3" value="a"> 5,000</label></li>
+                            <li><label><input type="radio" name="q3" value="b"> 10,000</label></li>
+                            <li><label><input type="radio" name="q3" value="c"> 25,000</label></li>
+                            <li><label><input type="radio" name="q3" value="d"> Over 50,000</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q3', 'd')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 4:</strong> Which CMS uses a three-tier article system for content organization?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q4" value="a"> WordPress</label></li>
+                            <li><label><input type="radio" name="q4" value="b"> Joomla</label></li>
+                            <li><label><input type="radio" name="q4" value="c"> Drupal</label></li>
+                            <li><label><input type="radio" name="q4" value="d"> Wix</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q4', 'b')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 5:</strong> What is a key benefit of using a CMS?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q5" value="a"> Requires coding knowledge</label></li>
+                            <li><label><input type="radio" name="q5" value="b"> Non-technical users can manage content</label></li>
+                            <li><label><input type="radio" name="q5" value="c"> Only works on one device</label></li>
+                            <li><label><input type="radio" name="q5" value="d"> Limits design options</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q5', 'b')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Summary</h3>
+                <ul class="summary-list">
+                    <li><strong>WordPress</strong> (43% market share) offers 50,000+ plugins, an intuitive dashboard, and the largest community.</li>
+                    <li><strong>Joomla</strong> provides a three-tier article system, 9,400+ extensions, and built-in multilingual support.</li>
+                    <li><strong>Drupal</strong> features 50,000+ modules, a dedicated security team, and excellent scalability for enterprise sites.</li>
+                    <li>CMS <strong>benefits</strong> include user-friendly tools, templates, content management, collaboration, and SEO capabilities.</li>
+                    <li>CMS platforms enhance <strong>SEO</strong> through customizable elements, internal linking, mobile-friendly themes, and SEO plugins.</li>
+                </ul>
+            </div>
+            <nav class="lesson-nav">
+                <a href="lesson8-web-design-principles.html">&larr; Previous: Web Design Principles</a>
+                <a href="lesson10-website-builders.html">Next: Website Builders &rarr;</a>
+            </nav>
+        </div>
+    </main>
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo"><span class="logo-icon">◈</span><span>ELEC 2 Learning Platform</span></div>
+                    <p>An interactive learning platform for Web Design, designed to support BSIT and ACT students in developing strong web design foundations.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column"><h4>Course</h4><ul><li><a href="../syllabus.html">Web Design Syllabus</a></li></ul></div>
+                    <div class="footer-column"><h4>Resources</h4><ul><li><a href="#">Lecture Notes</a></li><li><a href="#">Web Design Standards</a></li><li><a href="#">Reference Materials</a></li></ul></div>
+                    <div class="footer-column"><h4>Contact Instructor</h4><ul><li><strong>Jastine M. Gatdula</strong></li><li>College Instructor</li><li><a href="mailto:jgatdula@hccci.edu.ph">jgatdula@hccci.edu.ph</a></li><li>Campus: Surallah</li><li>Consultation: Friday 7AM-2:30PM</li></ul></div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div>
+                <div class="footer-meta"><span>Academic Year 2025-2026 | Second Semester</span></div>
+            </div>
+        </div>
+    </footer>
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        Back to Top
+    </button>
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

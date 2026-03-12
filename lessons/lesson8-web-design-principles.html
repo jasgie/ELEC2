@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson VIII: Web Design Principles - ELEC 2 Web Design</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><span class="logo-icon">◈</span></div>
+                <div class="system-title"><h1>ELEC 2 Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Course</a></li>
+                    <li><a href="../syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson VIII</span>
+                    <h2>Web Design Principles</h2>
+                    <p>Master the fundamental principles of effective web design including color theory, typography, layout, balance, navigation, and accessibility techniques.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);" onmouseover="this.style.background='#2c5282'; this.style.borderColor='#2c5282'" onmouseout="this.style.background='#1a365d'; this.style.borderColor='#1a365d'">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+    <main class="lesson-content">
+        <div class="container">
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="lesson7-ux-design.html">&larr; Previous: UX Design</a></div>
+                <div class="nav-group"><a href="lesson9-cms.html">Next: CMS &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>Web design principles are the foundation for creating visually appealing, functional, and user-friendly websites. This lesson covers color theory, typography, layout principles, balance, simplicity, navigation design, and accessibility techniques that every web designer should master.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <ul class="outcomes-list">
+                    <li>Identify the key principles of effective web design, including layout, color theory, typography, and navigation.</li>
+                    <li>Explain how design principles contribute to user engagement and overall website effectiveness.</li>
+                    <li>Apply web design principles to create a visually appealing and user-friendly web page layout.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>1. Color Theory</h3>
+                <div class="lesson-image-container">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/BYR_color_wheel.svg/300px-BYR_color_wheel.svg.png" alt="BYR Color Wheel" loading="lazy">
+                    <p class="image-caption">Figure 8.1: The Color Wheel &mdash; primary, secondary, and tertiary colors (CC BY-SA 3.0, Wikimedia Commons)</p>
+                </div>
+                <p>Color plays a crucial role in web design, influencing user emotions, readability, and brand perception. Key principles include:</p>
+                <table class="syntax-table">
+                    <tr><th>Principle</th><th>Description</th></tr>
+                    <tr><td>Contrast</td><td>Use contrasting colors for text and backgrounds to ensure readability. High contrast draws attention to important elements.</td></tr>
+                    <tr><td>Emotional Color</td><td>Different colors evoke different emotions. Blue conveys trust, red signals urgency or passion, green suggests growth, and yellow represents energy. Choose colors that align with your brand message.</td></tr>
+                    <tr><td>Accessibility</td><td>Ensure color choices meet accessibility standards (minimum 4.5:1 contrast ratio for normal text). Don't rely on color alone to convey information.</td></tr>
+                    <tr><td>Consistency</td><td>Use a consistent color palette throughout the website to create visual cohesion and strengthen brand identity. Limit your palette to 3-5 primary colors.</td></tr>
+                    <tr><td>A/B Testing</td><td>Test different color variations to determine which combinations perform best for user engagement, click-through rates, and conversions.</td></tr>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>2. Typography</h3>
+                <div class="lesson-image-container">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Typography_Line_Terms.svg/500px-Typography_Line_Terms.svg.png" alt="Typography line terms" loading="lazy">
+                    <p class="image-caption">Figure 8.2: Typography Terms &mdash; baseline, x-height, ascender, descender (Wikimedia Commons)</p>
+                </div>
+                <p>Typography significantly impacts readability, user experience, and the overall aesthetic of a website:</p>
+                <ul>
+                    <li><strong>Limit Typefaces:</strong> Use 2-3 typefaces maximum for a cohesive design. Typically, one for headings and one for body text.</li>
+                    <li><strong>Minimum Font Size:</strong> Body text should be at least 16px for comfortable reading on screens.</li>
+                    <li><strong>Hierarchy:</strong> Establish clear typographic hierarchy using different sizes, weights, and styles for headings (H1-H6), body text, and captions.</li>
+                    <li><strong>Contrast Ratio:</strong> Maintain a minimum contrast ratio of 4.5:1 between text and background for readability.</li>
+                    <li><strong>Whitespace:</strong> Use adequate line spacing (1.5-2x the font size) and paragraph spacing to improve readability.</li>
+                    <li><strong>Responsive Typography:</strong> Use relative units (em, rem) instead of fixed pixels so text scales appropriately across different screen sizes.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>3. Layout Principles</h3>
+                <p>Effective layout creates a structured, visually pleasing arrangement of content:</p>
+                <table class="syntax-table">
+                    <tr><th>Principle</th><th>Application</th></tr>
+                    <tr><td>Visual Hierarchy</td><td>Arrange elements by importance. The most important content should be the most prominent, guiding users through the page logically.</td></tr>
+                    <tr><td>Readability</td><td>Use clear fonts, adequate spacing, and appropriate line lengths (50-75 characters per line) to make content easy to read.</td></tr>
+                    <tr><td>Navigation</td><td>Design intuitive navigation that helps users move through the site easily. Use familiar patterns and consistent placement.</td></tr>
+                    <tr><td>Aesthetics</td><td>Create visually appealing designs through color harmony, consistent styling, and attention to detail.</td></tr>
+                    <tr><td>Responsive Design</td><td>Ensure layouts adapt gracefully to different screen sizes and devices using flexible grids, media queries, and fluid images.</td></tr>
+                    <tr><td>Information Optimization</td><td>Present the right amount of information without overwhelming users. Use progressive disclosure to reveal content as needed.</td></tr>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>4. Balance and Simplicity</h3>
+                <h4>Balance</h4>
+                <p>Balance in web design refers to the distribution of visual weight across the page. There are two types:</p>
+                <ul>
+                    <li><strong>Symmetrical Balance:</strong> Elements are evenly distributed on both sides of a central axis, creating a formal, stable appearance.</li>
+                    <li><strong>Asymmetrical Balance:</strong> Elements of different visual weights are arranged to create balance without mirroring, resulting in a more dynamic, modern look.</li>
+                </ul>
+
+                <h4>Simplicity</h4>
+                <p>Simplicity in design means removing unnecessary elements and focusing on what matters most. A simple design:</p>
+                <ul>
+                    <li>Reduces cognitive load on users</li>
+                    <li>Improves page loading speed</li>
+                    <li>Makes content easier to find and consume</li>
+                    <li>Creates a cleaner, more professional appearance</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>5. Navigation Design</h3>
+                <p>Effective navigation is fundamental to a good website. Users should always know where they are and how to get where they want to go:</p>
+                <ul>
+                    <li>Keep the main navigation simple and consistent across all pages.</li>
+                    <li>Use descriptive labels that clearly indicate what content each link leads to.</li>
+                    <li>Include breadcrumbs on deeper pages to show users their location in the site hierarchy.</li>
+                    <li>Provide a search function for larger websites.</li>
+                    <li>Use visual cues (active states, hover effects) to indicate the current page and interactive elements.</li>
+                    <li>Ensure navigation works well on mobile devices (hamburger menus, touch-friendly targets).</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>6. Accessibility Techniques</h3>
+                <p>Accessibility ensures that all users, including those with disabilities, can access and interact with your website:</p>
+                <table class="syntax-table">
+                    <tr><th>Technique</th><th>Implementation</th></tr>
+                    <tr><td>Alt Text</td><td>Provide descriptive alt text for all meaningful images. Decorative images should have empty alt attributes (alt="").</td></tr>
+                    <tr><td>Color Contrast</td><td>Maintain minimum contrast ratios: 4.5:1 for normal text, 3:1 for large text. Use tools to verify contrast.</td></tr>
+                    <tr><td>Keyboard Navigation</td><td>All interactive elements must be accessible via keyboard. Test with Tab, Enter, and arrow keys.</td></tr>
+                    <tr><td>Semantic Headings</td><td>Use heading tags (H1-H6) in proper hierarchical order. Don't skip heading levels.</td></tr>
+                    <tr><td>Captions</td><td>Provide captions for video content and transcripts for audio content.</td></tr>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>7. Basic Page Layout Structure</h3>
+                <p>A standard web page layout typically consists of these core sections:</p>
+                <table class="syntax-table">
+                    <tr><th>Section</th><th>Purpose</th></tr>
+                    <tr><td>Header</td><td>Contains the logo, navigation menu, and possibly search functionality. Provides consistent branding and navigation across all pages.</td></tr>
+                    <tr><td>Hero Section</td><td>A large, prominent area just below the header featuring a key message, image, or call-to-action. Makes a strong first impression.</td></tr>
+                    <tr><td>Main Content</td><td>The primary content area containing articles, products, services, or other page-specific content. Should be well-organized with clear hierarchy.</td></tr>
+                    <tr><td>Footer</td><td>Contains secondary navigation, contact information, copyright notices, social media links, and other utility information.</td></tr>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>Knowledge Check</h3>
+                <div class="quiz-section">
+                    <div class="quiz-question">
+                        <p><strong>Question 1:</strong> How many typefaces should you typically use in a web design?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q1" value="a"> 1</label></li>
+                            <li><label><input type="radio" name="q1" value="b"> 2-3</label></li>
+                            <li><label><input type="radio" name="q1" value="c"> 5-6</label></li>
+                            <li><label><input type="radio" name="q1" value="d"> As many as needed</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q1', 'b')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 2:</strong> What is the minimum recommended body text size for web?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q2" value="a"> 10px</label></li>
+                            <li><label><input type="radio" name="q2" value="b"> 12px</label></li>
+                            <li><label><input type="radio" name="q2" value="c"> 16px</label></li>
+                            <li><label><input type="radio" name="q2" value="d"> 20px</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q2', 'c')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 3:</strong> Which layout principle involves arranging elements by importance?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q3" value="a"> Readability</label></li>
+                            <li><label><input type="radio" name="q3" value="b"> Visual Hierarchy</label></li>
+                            <li><label><input type="radio" name="q3" value="c"> Aesthetics</label></li>
+                            <li><label><input type="radio" name="q3" value="d"> Responsive Design</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q3', 'b')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 4:</strong> What color conveys trust in web design?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q4" value="a"> Red</label></li>
+                            <li><label><input type="radio" name="q4" value="b"> Yellow</label></li>
+                            <li><label><input type="radio" name="q4" value="c"> Green</label></li>
+                            <li><label><input type="radio" name="q4" value="d"> Blue</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q4', 'd')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 5:</strong> What is the recommended line length for readable body text?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q5" value="a"> 20-30 characters</label></li>
+                            <li><label><input type="radio" name="q5" value="b"> 50-75 characters</label></li>
+                            <li><label><input type="radio" name="q5" value="c"> 100-150 characters</label></li>
+                            <li><label><input type="radio" name="q5" value="d"> 200+ characters</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q5', 'b')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Summary</h3>
+                <ul class="summary-list">
+                    <li><strong>Color theory</strong> involves contrast, emotional color, accessibility, consistency, and A/B testing.</li>
+                    <li><strong>Typography</strong>: limit to 2-3 typefaces, 16px minimum body text, clear hierarchy, and 4.5:1 contrast ratio.</li>
+                    <li><strong>Layout principles</strong> include visual hierarchy, readability, navigation, aesthetics, responsive design, and information optimization.</li>
+                    <li><strong>Balance and simplicity</strong> create clean, professional designs that reduce cognitive load.</li>
+                    <li><strong>Navigation</strong> should be simple, consistent, descriptive, and mobile-friendly.</li>
+                    <li><strong>Accessibility techniques</strong> include alt text, color contrast, keyboard navigation, semantic headings, and captions.</li>
+                    <li>Standard page layout: <strong>header</strong>, <strong>hero section</strong>, <strong>main content</strong>, and <strong>footer</strong>.</li>
+                </ul>
+            </div>
+            <nav class="lesson-nav">
+                <a href="lesson7-ux-design.html">&larr; Previous: UX Design</a>
+                <a href="lesson9-cms.html">Next: CMS &rarr;</a>
+            </nav>
+        </div>
+    </main>
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo"><span class="logo-icon">◈</span><span>ELEC 2 Learning Platform</span></div>
+                    <p>An interactive learning platform for Web Design, designed to support BSIT and ACT students in developing strong web design foundations.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column"><h4>Course</h4><ul><li><a href="../syllabus.html">Web Design Syllabus</a></li></ul></div>
+                    <div class="footer-column"><h4>Resources</h4><ul><li><a href="#">Lecture Notes</a></li><li><a href="#">Web Design Standards</a></li><li><a href="#">Reference Materials</a></li></ul></div>
+                    <div class="footer-column"><h4>Contact Instructor</h4><ul><li><strong>Jastine M. Gatdula</strong></li><li>College Instructor</li><li><a href="mailto:jgatdula@hccci.edu.ph">jgatdula@hccci.edu.ph</a></li><li>Campus: Surallah</li><li>Consultation: Friday 7AM-2:30PM</li></ul></div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div>
+                <div class="footer-meta"><span>Academic Year 2025-2026 | Second Semester</span></div>
+            </div>
+        </div>
+    </footer>
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        Back to Top
+    </button>
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson VII: UX Design - ELEC 2 Web Design</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><span class="logo-icon">◈</span></div>
+                <div class="system-title"><h1>ELEC 2 Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Course</a></li>
+                    <li><a href="../syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson VII</span>
+                    <h2>User Experience (UX) Design</h2>
+                    <p>Explore the principles of UX design including usability, accessibility, visual hierarchy, interaction design, and user research methodologies.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);" onmouseover="this.style.background='#2c5282'; this.style.borderColor='#2c5282'" onmouseout="this.style.background='#1a365d'; this.style.borderColor='#1a365d'">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+    <main class="lesson-content">
+        <div class="container">
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="lesson6-seo.html">&larr; Previous: SEO</a></div>
+                <div class="nav-group"><a href="lesson8-web-design-principles.html">Next: Web Design Principles &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <div class="lesson-image-container">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/User_Experience_Honeycomb.svg/400px-User_Experience_Honeycomb.svg.png" alt="User Experience Honeycomb by Peter Morville" loading="lazy">
+                    <p class="image-caption">Figure 7.1: Peter Morville&rsquo;s UX Honeycomb &mdash; Useful, Usable, Desirable, Findable, Accessible, Credible, Valuable (Wikimedia Commons)</p>
+                </div>
+                <p>User Experience (UX) Design focuses on creating products that provide meaningful and relevant experiences to users. It involves the design of the entire process of acquiring and integrating the product, including aspects of branding, design, usability, and function. Good UX design ensures that websites are intuitive, accessible, and enjoyable to use.</p>
+                <div class="info-box">
+                    <strong>Design Philosophy:</strong> UX design puts the user at the center of the design process. Every design decision should be informed by user needs, behaviors, and feedback.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <ul class="outcomes-list">
+                    <li>Recognize the key principles of UX design including usability, accessibility, and visual hierarchy.</li>
+                    <li>Explain how UX design enhances user satisfaction and engagement through accessibility and usability.</li>
+                    <li>Apply UX design principles to create wireframes or prototypes that prioritize user needs.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>1. Usability</h3>
+                <p><strong>Usability</strong> refers to how easy and intuitive a website or application is to use. Key aspects include:</p>
+                <table class="syntax-table">
+                    <tr><th>Aspect</th><th>Description</th></tr>
+                    <tr><td>Navigation</td><td>Users should be able to find what they're looking for quickly and easily. Clear menus, breadcrumbs, and search functionality are essential.</td></tr>
+                    <tr><td>Efficiency</td><td>Users should be able to accomplish tasks with minimal steps and effort. Streamlined workflows reduce frustration.</td></tr>
+                    <tr><td>Learnability</td><td>New users should be able to understand how to use the interface without extensive instruction. Familiar patterns and conventions help.</td></tr>
+                    <tr><td>Error Handling</td><td>The system should prevent errors when possible and provide clear, helpful error messages when they occur. Users should be able to easily recover from mistakes.</td></tr>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>2. Accessibility</h3>
+                <p><strong>Accessibility</strong> ensures that websites are usable by people with disabilities. This includes users with visual, auditory, motor, and cognitive impairments. Key accessibility practices include:</p>
+                <table class="syntax-table">
+                    <tr><th>Practice</th><th>Details</th></tr>
+                    <tr><td>Alt Text for Images</td><td>Provide descriptive alternative text for all images so screen readers can convey the content to visually impaired users.</td></tr>
+                    <tr><td>Keyboard Navigation</td><td>Ensure all interactive elements can be accessed and operated using only a keyboard, without requiring a mouse.</td></tr>
+                    <tr><td>Color Contrast</td><td>Maintain sufficient contrast between text and background colors (minimum 4.5:1 ratio) so content is readable for users with low vision or color blindness.</td></tr>
+                    <tr><td>Clear Language</td><td>Use simple, clear language and provide definitions for specialized terms. Avoid jargon when possible.</td></tr>
+                </table>
+                <div class="info-box">
+                    <strong>WCAG:</strong> The Web Content Accessibility Guidelines (WCAG) provide internationally recognized standards for web accessibility. Following WCAG ensures your website is accessible to the widest possible audience.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>3. Visual Hierarchy</h3>
+                <p><strong>Visual hierarchy</strong> is the arrangement of elements in order of importance, guiding users' attention to the most important content first. Key principles include:</p>
+                <table class="syntax-table">
+                    <tr><th>Principle</th><th>Application</th></tr>
+                    <tr><td>Size</td><td>Larger elements attract more attention. Use larger fonts and elements for important content like headings and calls-to-action.</td></tr>
+                    <tr><td>Color</td><td>Contrasting colors draw the eye. Use bold or bright colors for important elements and muted tones for secondary content.</td></tr>
+                    <tr><td>Proximity</td><td>Related elements should be grouped together. Spacing between groups creates visual separation and organization.</td></tr>
+                    <tr><td>Alignment</td><td>Consistent alignment creates order and visual flow. Misaligned elements appear disorganized and unprofessional.</td></tr>
+                    <tr><td>Whitespace</td><td>Empty space around elements gives them room to breathe and draws attention to important content. Don't overcrowd the design.</td></tr>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>4. Interaction Design</h3>
+                <p><strong>Interaction design</strong> focuses on creating engaging interfaces with well-thought-out behaviors. It considers how users interact with the product and designs meaningful interactions that feel natural and responsive.</p>
+                <ul>
+                    <li>Provide visual feedback for user actions (button hover states, loading indicators, success/error messages).</li>
+                    <li>Use animations purposefully to guide attention and provide context for transitions.</li>
+                    <li>Design intuitive form interactions with clear labels, real-time validation, and helpful placeholder text.</li>
+                    <li>Ensure touch targets are large enough for mobile users (minimum 44x44 pixels).</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>5. User Research</h3>
+                <p><strong>User research</strong> involves understanding user needs, behaviors, and motivations through various methods:</p>
+                <ul>
+                    <li><strong>User Interviews:</strong> One-on-one conversations with users to understand their needs, pain points, and goals.</li>
+                    <li><strong>Surveys:</strong> Collecting quantitative and qualitative data from a larger group of users.</li>
+                    <li><strong>Usability Testing:</strong> Observing users as they interact with a product to identify usability issues.</li>
+                    <li><strong>Card Sorting:</strong> Having users organize content into categories to inform information architecture.</li>
+                    <li><strong>Analytics Review:</strong> Analyzing website usage data to understand how users currently interact with the site.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>6. Wireframing</h3>
+                <p><strong>Wireframing</strong> is the process of creating low-fidelity visual representations of a website's layout and structure. Wireframes focus on content placement, navigation, and functionality rather than visual design details like colors and fonts.</p>
+                <p>Wireframes help designers:</p>
+                <ul>
+                    <li>Plan the layout and structure of pages before adding visual design.</li>
+                    <li>Communicate design ideas to stakeholders and development teams.</li>
+                    <li>Test and iterate on the information architecture early in the process.</li>
+                    <li>Focus on usability and content hierarchy without being distracted by aesthetics.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Knowledge Check</h3>
+                <div class="quiz-section">
+                    <div class="quiz-question">
+                        <p><strong>Question 1:</strong> What is the minimum recommended color contrast ratio for text?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q1" value="a"> 2:1</label></li>
+                            <li><label><input type="radio" name="q1" value="b"> 3:1</label></li>
+                            <li><label><input type="radio" name="q1" value="c"> 4.5:1</label></li>
+                            <li><label><input type="radio" name="q1" value="d"> 10:1</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q1', 'c')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 2:</strong> Which visual hierarchy principle involves grouping related elements together?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q2" value="a"> Size</label></li>
+                            <li><label><input type="radio" name="q2" value="b"> Color</label></li>
+                            <li><label><input type="radio" name="q2" value="c"> Proximity</label></li>
+                            <li><label><input type="radio" name="q2" value="d"> Alignment</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q2', 'c')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 3:</strong> What is wireframing?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q3" value="a"> Adding colors and fonts to a design</label></li>
+                            <li><label><input type="radio" name="q3" value="b"> Creating low-fidelity visual representations of layout</label></li>
+                            <li><label><input type="radio" name="q3" value="c"> Writing HTML code</label></li>
+                            <li><label><input type="radio" name="q3" value="d"> Testing a finished website</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q3', 'b')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 4:</strong> Which usability aspect means new users can understand the interface easily?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q4" value="a"> Navigation</label></li>
+                            <li><label><input type="radio" name="q4" value="b"> Efficiency</label></li>
+                            <li><label><input type="radio" name="q4" value="c"> Learnability</label></li>
+                            <li><label><input type="radio" name="q4" value="d"> Error Handling</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q4', 'c')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 5:</strong> What does accessibility in web design ensure?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q5" value="a"> Websites load faster</label></li>
+                            <li><label><input type="radio" name="q5" value="b"> Websites are usable by people with disabilities</label></li>
+                            <li><label><input type="radio" name="q5" value="c"> Websites rank higher on Google</label></li>
+                            <li><label><input type="radio" name="q5" value="d"> Websites have more content</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q5', 'b')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Summary</h3>
+                <ul class="summary-list">
+                    <li><strong>Usability</strong> encompasses navigation, efficiency, learnability, and error handling.</li>
+                    <li><strong>Accessibility</strong> ensures websites work for users with disabilities through alt text, keyboard navigation, color contrast, and clear language.</li>
+                    <li><strong>Visual hierarchy</strong> uses size, color, proximity, alignment, and whitespace to guide users' attention.</li>
+                    <li><strong>Interaction design</strong> creates engaging, responsive interfaces with meaningful feedback.</li>
+                    <li><strong>User research</strong> methods include interviews, surveys, usability testing, and analytics review.</li>
+                    <li><strong>Wireframing</strong> creates low-fidelity layouts to plan structure before visual design.</li>
+                </ul>
+            </div>
+            <nav class="lesson-nav">
+                <a href="lesson6-seo.html">&larr; Previous: SEO</a>
+                <a href="lesson8-web-design-principles.html">Next: Web Design Principles &rarr;</a>
+            </nav>
+        </div>
+    </main>
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo"><span class="logo-icon">◈</span><span>ELEC 2 Learning Platform</span></div>
+                    <p>An interactive learning platform for Web Design, designed to support BSIT and ACT students in developing strong web design foundations.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column"><h4>Course</h4><ul><li><a href="../syllabus.html">Web Design Syllabus</a></li></ul></div>
+                    <div class="footer-column"><h4>Resources</h4><ul><li><a href="#">Lecture Notes</a></li><li><a href="#">Web Design Standards</a></li><li><a href="#">Reference Materials</a></li></ul></div>
+                    <div class="footer-column"><h4>Contact Instructor</h4><ul><li><strong>Jastine M. Gatdula</strong></li><li>College Instructor</li><li><a href="mailto:jgatdula@hccci.edu.ph">jgatdula@hccci.edu.ph</a></li><li>Campus: Surallah</li><li>Consultation: Friday 7AM-2:30PM</li></ul></div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div>
+                <div class="footer-meta"><span>Academic Year 2025-2026 | Second Semester</span></div>
+            </div>
+        </div>
+    </footer>
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        Back to Top
+    </button>
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

@@ -1,0 +1,319 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson XIII: Multimedia in Web Design - ELEC 2 Web Design</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><span class="logo-icon">◈</span></div>
+                <div class="system-title"><h1>ELEC 2 Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Course</a></li>
+                    <li><a href="../syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson XIII</span>
+                    <h2>Multimedia in Web Design</h2>
+                    <p>Understand the key components of multimedia (text, images, audio, video, animation), optimization strategies, and how to create effective multimedia content for the web.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);" onmouseover="this.style.background='#2c5282'; this.style.borderColor='#2c5282'" onmouseout="this.style.background='#1a365d'; this.style.borderColor='#1a365d'">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+    <main class="lesson-content">
+        <div class="container">
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="lesson12-digital-photography.html">&larr; Previous: Digital Photography</a></div>
+                <div class="nav-group"><a href="lesson14-legal-ethics.html">Next: Legal & Ethics &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <div class="lesson-image-container">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Webvtt_in_VLC.jpg/500px-Webvtt_in_VLC.jpg" alt="Multimedia content playback" loading="lazy" style="max-height:300px;" onerror="this.style.display='none'">
+                    <p class="image-caption">Figure 13.1: Multimedia combines text, images, audio, video, and animation for rich interactive content (Wikimedia Commons)</p>
+                </div>
+
+                <p>Multimedia refers to content that uses a combination of different forms &mdash; including text, images, audio, video, and animation &mdash; to communicate information and engage audiences. In web design, effective use of multimedia creates immersive, interactive experiences that capture and retain user attention.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <ul class="outcomes-list">
+                    <li>Identify the key components of multimedia and their roles in digital communication.</li>
+                    <li>Explain how multimedia enhances engagement and improves the effectiveness of digital content.</li>
+                    <li>Create a basic multimedia project that integrates text, images, and audio or video elements.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>1. Key Components of Multimedia</h3>
+                <table class="syntax-table">
+                    <tr><th>Component</th><th>Description</th><th>Role in Web Design</th></tr>
+                    <tr>
+                        <td>Text</td>
+                        <td>The written content on a web page. The most fundamental component of any website.</td>
+                        <td>Conveys information, provides context, enables SEO, and guides users. Should be well-structured with headings, paragraphs, and lists.</td>
+                    </tr>
+                    <tr>
+                        <td>Images</td>
+                        <td>Visual elements including photographs, illustrations, icons, and graphics.</td>
+                        <td>Captures attention, communicates ideas quickly, supports branding, and breaks up text. Must be optimized for web (compressed, appropriate format).</td>
+                    </tr>
+                    <tr>
+                        <td>Audio</td>
+                        <td>Sound elements including music, voiceovers, sound effects, and podcasts.</td>
+                        <td>Enhances user experience, provides accessibility (screen readers), and adds emotional engagement. Should include controls and not autoplay.</td>
+                    </tr>
+                    <tr>
+                        <td>Video</td>
+                        <td>Moving visual content including tutorials, demonstrations, testimonials, and promotional clips.</td>
+                        <td>Most engaging media type; increases time on page, improves conversion rates, and explains complex concepts visually.</td>
+                    </tr>
+                    <tr>
+                        <td>Animation</td>
+                        <td>Moving graphics created through CSS, JavaScript, or animation tools (SWF, GIF, WebP).</td>
+                        <td>Guides user attention, provides feedback, enhances interactivity, and creates visual interest. Should be used purposefully, not excessively.</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>2. Multimedia's Role in Engagement</h3>
+                <p>Multimedia significantly enhances user engagement and the effectiveness of digital communication:</p>
+                <ul>
+                    <li><strong>Increased Retention:</strong> People remember 80% of what they see and do, compared to 20% of what they read and 10% of what they hear.</li>
+                    <li><strong>Higher Engagement:</strong> Content with images gets 94% more views than content without. Video content generates 1200% more shares than text and images combined.</li>
+                    <li><strong>Better Understanding:</strong> Complex concepts are easier to understand through visual demonstrations and interactive content.</li>
+                    <li><strong>Emotional Connection:</strong> Music, video, and imagery create emotional responses that text alone cannot achieve.</li>
+                    <li><strong>Accessibility:</strong> Multiple media formats cater to different learning styles and accessibility needs.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>3. Optimization Strategies</h3>
+                <p>Multimedia content must be optimized for web delivery to ensure fast loading and good performance:</p>
+
+                <h4>Image Optimization</h4>
+                <ul>
+                    <li>Use appropriate formats: JPEG for photographs, PNG for transparency, SVG for icons/vectors, WebP for modern browsers.</li>
+                    <li>Compress images without significant quality loss (tools: TinyPNG, ImageOptim, Squoosh).</li>
+                    <li>Use responsive images with srcset to serve different sizes for different devices.</li>
+                    <li>Implement lazy loading so images below the fold load only when scrolled into view.</li>
+                </ul>
+
+                <h4>Video Optimization</h4>
+                <ul>
+                    <li>Use modern codecs (H.264, VP9, AV1) for efficient compression.</li>
+                    <li>Provide multiple quality options (adaptive streaming).</li>
+                    <li>Use video hosting services (YouTube, Vimeo) to offload bandwidth.</li>
+                    <li>Add captions and transcripts for accessibility.</li>
+                </ul>
+
+                <h4>Audio Optimization</h4>
+                <ul>
+                    <li>Use compressed formats (MP3, AAC, OGG) appropriate for web delivery.</li>
+                    <li>Provide audio controls (play, pause, volume) and never autoplay.</li>
+                    <li>Include transcripts for accessibility and SEO benefits.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>4. Challenges in Multimedia</h3>
+                <table class="syntax-table">
+                    <tr><th>Challenge</th><th>Description</th><th>Solution</th></tr>
+                    <tr>
+                        <td>Quality vs. File Size</td>
+                        <td>High-quality media files are large, causing slow page loads.</td>
+                        <td>Use modern compression techniques, lazy loading, and CDNs to balance quality and performance.</td>
+                    </tr>
+                    <tr>
+                        <td>Accessibility</td>
+                        <td>Not all users can access all types of media equally.</td>
+                        <td>Provide alternative formats: alt text for images, captions for videos, transcripts for audio.</td>
+                    </tr>
+                    <tr>
+                        <td>Content Balance</td>
+                        <td>Too much multimedia can overwhelm users and slow performance.</td>
+                        <td>Use multimedia purposefully; each element should serve a clear communication goal.</td>
+                    </tr>
+                    <tr>
+                        <td>Cross-Platform Compatibility</td>
+                        <td>Different browsers and devices may not support all media formats.</td>
+                        <td>Provide fallbacks, use widely supported formats, and test across browsers.</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>5. Creating Effective Multimedia Content</h3>
+                <p>The multimedia content creation process involves three stages:</p>
+
+                <h4>Stage 1: Planning</h4>
+                <ul>
+                    <li>Define the <strong>purpose</strong> and <strong>target audience</strong> for the multimedia content.</li>
+                    <li>Create a <strong>storyboard</strong> or outline showing how different media elements will work together.</li>
+                    <li>Plan the <strong>content structure</strong> and user flow.</li>
+                    <li>Identify required <strong>tools and resources</strong>.</li>
+                </ul>
+
+                <h4>Stage 2: Production</h4>
+                <ul>
+                    <li><strong>Photography:</strong> Use DSLR or high-quality smartphone cameras with proper lighting.</li>
+                    <li><strong>Video Recording:</strong> Use video cameras or screen recording software. Tools: OBS Studio, Camtasia.</li>
+                    <li><strong>Audio Recording:</strong> Use quality microphones and recording software. Tools: Audacity, GarageBand.</li>
+                    <li><strong>Graphic Design:</strong> Create custom graphics and illustrations. Tools: Adobe Photoshop, Illustrator, Canva.</li>
+                </ul>
+
+                <h4>Stage 3: Editing and Post-Production</h4>
+                <ul>
+                    <li><strong>Image Editing:</strong> Crop, resize, color correct, and optimize. Tools: Adobe Photoshop, GIMP, Lightroom.</li>
+                    <li><strong>Video Editing:</strong> Cut, trim, add transitions, effects, and captions. Tools: Adobe Premiere Pro, DaVinci Resolve, Final Cut Pro.</li>
+                    <li><strong>Audio Editing:</strong> Remove noise, adjust levels, add effects. Tools: Audacity, Adobe Audition.</li>
+                    <li><strong>Animation:</strong> Create motion graphics and interactive elements. Tools: Adobe After Effects, CSS animations, Lottie.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>6. Step-by-Step Multimedia Project Creation</h3>
+                <ol>
+                    <li><strong>Define the Goal:</strong> What message do you want to communicate? Who is your audience?</li>
+                    <li><strong>Gather Resources:</strong> Collect or create all necessary text, images, audio, and video assets.</li>
+                    <li><strong>Create a Storyboard:</strong> Map out how elements will be arranged and how users will interact with them.</li>
+                    <li><strong>Design the Layout:</strong> Create the web page layout that integrates all multimedia elements cohesively.</li>
+                    <li><strong>Optimize Assets:</strong> Compress images, encode videos, and optimize audio for web delivery.</li>
+                    <li><strong>Implement:</strong> Build the page using HTML, CSS, and JavaScript, embedding all media elements.</li>
+                    <li><strong>Test:</strong> Check on multiple devices and browsers. Verify accessibility, loading speed, and user experience.</li>
+                    <li><strong>Refine:</strong> Make adjustments based on testing feedback. Optimize further if needed.</li>
+                </ol>
+            </div>
+
+            <div class="section-card">
+                <h3>Knowledge Check</h3>
+                <div class="quiz-section">
+                    <div class="quiz-question">
+                        <p><strong>Question 1:</strong> Which multimedia component is described as the most engaging media type?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q1" value="a"> Text</label></li>
+                            <li><label><input type="radio" name="q1" value="b"> Images</label></li>
+                            <li><label><input type="radio" name="q1" value="c"> Audio</label></li>
+                            <li><label><input type="radio" name="q1" value="d"> Video</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q1', 'd')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 2:</strong> What image format is best for photographs on the web?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q2" value="a"> PNG</label></li>
+                            <li><label><input type="radio" name="q2" value="b"> JPEG</label></li>
+                            <li><label><input type="radio" name="q2" value="c"> SVG</label></li>
+                            <li><label><input type="radio" name="q2" value="d"> BMP</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q2', 'b')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 3:</strong> What percentage do people remember of what they see and do?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q3" value="a"> 10%</label></li>
+                            <li><label><input type="radio" name="q3" value="b"> 20%</label></li>
+                            <li><label><input type="radio" name="q3" value="c"> 50%</label></li>
+                            <li><label><input type="radio" name="q3" value="d"> 80%</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q3', 'd')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 4:</strong> What tool is commonly used for free audio editing?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q4" value="a"> Adobe Premiere</label></li>
+                            <li><label><input type="radio" name="q4" value="b"> Audacity</label></li>
+                            <li><label><input type="radio" name="q4" value="c"> Photoshop</label></li>
+                            <li><label><input type="radio" name="q4" value="d"> Canva</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q4', 'b')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 5:</strong> Why should audio NOT autoplay on websites?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q5" value="a"> It uses too much bandwidth</label></li>
+                            <li><label><input type="radio" name="q5" value="b"> It can disrupt and annoy users</label></li>
+                            <li><label><input type="radio" name="q5" value="c"> Browsers don't support audio</label></li>
+                            <li><label><input type="radio" name="q5" value="d"> It affects SEO rankings</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q5', 'b')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Summary</h3>
+                <ul class="summary-list">
+                    <li>Multimedia combines <strong>text</strong>, <strong>images</strong>, <strong>audio</strong>, <strong>video</strong>, and <strong>animation</strong> to create engaging web experiences.</li>
+                    <li>Multimedia increases retention (80% for visual+interactive), engagement (94% more views with images), and understanding.</li>
+                    <li><strong>Optimization</strong> is essential: compress images, use modern codecs for video, and implement lazy loading.</li>
+                    <li>Key challenges include balancing quality vs. file size, ensuring accessibility, and maintaining cross-platform compatibility.</li>
+                    <li>Multimedia creation follows three stages: <strong>planning</strong>, <strong>production</strong>, and <strong>editing/post-production</strong>.</li>
+                </ul>
+            </div>
+            <nav class="lesson-nav">
+                <a href="lesson12-digital-photography.html">&larr; Previous: Digital Photography</a>
+                <a href="lesson14-legal-ethics.html">Next: Legal & Ethics &rarr;</a>
+            </nav>
+        </div>
+    </main>
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo"><span class="logo-icon">◈</span><span>ELEC 2 Learning Platform</span></div>
+                    <p>An interactive learning platform for Web Design, designed to support BSIT and ACT students in developing strong web design foundations.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column"><h4>Course</h4><ul><li><a href="../syllabus.html">Web Design Syllabus</a></li></ul></div>
+                    <div class="footer-column"><h4>Resources</h4><ul><li><a href="#">Lecture Notes</a></li><li><a href="#">Web Design Standards</a></li><li><a href="#">Reference Materials</a></li></ul></div>
+                    <div class="footer-column"><h4>Contact Instructor</h4><ul><li><strong>Jastine M. Gatdula</strong></li><li>College Instructor</li><li><a href="mailto:jgatdula@hccci.edu.ph">jgatdula@hccci.edu.ph</a></li><li>Campus: Surallah</li><li>Consultation: Friday 7AM-2:30PM</li></ul></div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div>
+                <div class="footer-meta"><span>Academic Year 2025-2026 | Second Semester</span></div>
+            </div>
+        </div>
+    </footer>
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        Back to Top
+    </button>
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

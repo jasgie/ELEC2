@@ -1,0 +1,249 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson V: Social Media - ELEC 2 Web Design</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+    
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><span class="logo-icon">◈</span></div>
+                <div class="system-title">
+                    <h1>ELEC 2 Learning Platform</h1>
+                    <span class="subtitle">HCCCI - College of Computer Studies</span>
+                </div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+                    <span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Course</a></li>
+                    <li><a href="../syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson V</span>
+                    <h2>Social Media</h2>
+                    <p>Understand the role of social media platforms in digital communication, marketing strategies, and their impact on web design and business.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);" onmouseover="this.style.background='#2c5282'; this.style.borderColor='#2c5282'" onmouseout="this.style.background='#1a365d'; this.style.borderColor='#1a365d'">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+    <main class="lesson-content">
+        <div class="container">
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="lesson4-ecommerce.html">&larr; Previous: E-Commerce</a></div>
+                <div class="nav-group"><a href="lesson6-seo.html">Next: SEO &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <div class="lesson-image-container">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Social_media_icons.png/500px-Social_media_icons.png" alt="Social Media platform icons" loading="lazy" style="max-height:300px;" onerror="this.style.display='none'">
+                    <p class="image-caption">Figure 5.1: Social Media Platforms connect billions of users worldwide (Wikimedia Commons)</p>
+                </div>
+
+                <p>Social media has transformed how individuals and organizations communicate, share information, and conduct business. These platforms enable content creation, sharing, and interaction on a global scale. Understanding social media is essential for web designers who must integrate social features and leverage these platforms for engagement.</p>
+                <div class="info-box">
+                    <strong>Key Insight:</strong> Social media is not just about connecting with friends &mdash; it has become a powerful tool for marketing, brand building, customer engagement, and even scientific dissemination.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <ul class="outcomes-list">
+                    <li>Recognize the role of social media in digital communication and identify the unique features of various platforms.</li>
+                    <li>Evaluate the advantages and disadvantages of social media for individuals and businesses.</li>
+                    <li>Discuss strategies for effective social media use and integration in web design.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>1. Major Social Media Platforms</h3>
+                <p>Each social media platform has unique features and serves different purposes:</p>
+
+                <h4>X (formerly Twitter)</h4>
+                <p>A <strong>microblogging</strong> platform that allows users to post short messages (posts). Key features include hashtags for topic discovery, retweets for sharing content, and threaded conversations. Twitter is widely used for real-time news, public discourse, and even peer review of ideas. Its character limit encourages concise communication.</p>
+
+                <h4>Instagram</h4>
+                <p>A <strong>photo and video-focused</strong> platform. Users share visual content through posts, stories, and reels. Instagram does not allow clickable links in regular posts, which shapes content strategy. It's highly popular among younger demographics and is extensively used for brand marketing and influencer partnerships.</p>
+
+                <h4>Facebook</h4>
+                <p>The largest social media platform by user count. Features include groups, pages, events, marketplace, and comprehensive advertising tools. Facebook uses an <strong>algorithm</strong> to determine what content appears in users' feeds, which has changed how businesses approach organic reach. While still widely used, Facebook has seen declining engagement among younger users.</p>
+
+                <h4>LinkedIn</h4>
+                <p>A <strong>professional networking</strong> platform focused on career development, industry connections, and business-to-business communication. Users share professional content, job listings, and industry insights. LinkedIn is essential for B2B marketing and professional branding.</p>
+
+                <h4>Reddit</h4>
+                <p>A <strong>community-driven</strong> platform organized into topic-specific forums called <strong>subreddits</strong>. Reddit's upvote/downvote system determines content visibility. It's known for in-depth discussions, AMAs (Ask Me Anything), and niche communities covering virtually every topic imaginable.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>2. Advantages of Social Media</h3>
+                <p>Social media offers numerous benefits for individuals and businesses:</p>
+                <ol>
+                    <li><strong>Wider Reach:</strong> Social media platforms reach billions of users worldwide, allowing content to be seen by a massive audience.</li>
+                    <li><strong>Direct Connection:</strong> Enables direct communication between businesses and customers, fostering relationships and loyalty.</li>
+                    <li><strong>Organic Content:</strong> Businesses can share content without pay, building an audience through valuable and engaging posts.</li>
+                    <li><strong>Paid Advertising:</strong> Sophisticated targeting options allow businesses to reach specific demographics, interests, and behaviors.</li>
+                    <li><strong>Brand Building:</strong> Consistent social media presence helps establish and reinforce brand identity and values.</li>
+                    <li><strong>Website Traffic:</strong> Social media drives traffic to websites through shared links, increasing visibility and potential conversions.</li>
+                    <li><strong>Performance Evaluation:</strong> Analytics tools provide insights into content performance, audience demographics, and engagement metrics.</li>
+                    <li><strong>Free to Use:</strong> Creating and maintaining social media accounts is free, making it accessible to businesses of all sizes.</li>
+                    <li><strong>Viral Content:</strong> Content can spread rapidly through shares and engagement, exponentially increasing reach.</li>
+                    <li><strong>Customer Insights:</strong> Social media provides valuable data about customer preferences, behaviors, and feedback.</li>
+                </ol>
+            </div>
+
+            <div class="section-card">
+                <h3>3. Disadvantages of Social Media</h3>
+                <p>Despite its benefits, social media also presents challenges:</p>
+                <ol>
+                    <li><strong>Negative Feedback:</strong> Public platforms mean negative comments and complaints are visible to everyone, potentially damaging brand reputation.</li>
+                    <li><strong>Embarrassment Risk:</strong> Mistakes, poorly worded posts, or controversial content can quickly go viral and cause lasting damage.</li>
+                    <li><strong>Time-Consuming:</strong> Maintaining an effective social media presence requires significant time and effort for content creation, community management, and monitoring.</li>
+                    <li><strong>Delayed Results:</strong> Building a meaningful social media following and seeing business results takes time and consistent effort &mdash; it's rarely an overnight success.</li>
+                </ol>
+            </div>
+
+            <div class="section-card">
+                <h3>4. Social Media Sharing Strategies</h3>
+                <p>Effective social media use requires thoughtful strategies:</p>
+                <ul>
+                    <li><strong>Content Calendar:</strong> Plan posts in advance to maintain consistency and align with marketing objectives.</li>
+                    <li><strong>Platform-Specific Content:</strong> Tailor content for each platform's format and audience expectations.</li>
+                    <li><strong>Engagement:</strong> Respond to comments, messages, and mentions to build community and show responsiveness.</li>
+                    <li><strong>Visual Content:</strong> Use high-quality images, videos, and graphics to capture attention in crowded feeds.</li>
+                    <li><strong>Hashtag Strategy:</strong> Use relevant hashtags to increase discoverability of content.</li>
+                    <li><strong>Analytics Review:</strong> Regularly analyze performance data to refine strategy and improve results.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Knowledge Check</h3>
+                <div class="quiz-section">
+                    <div class="quiz-question">
+                        <p><strong>Question 1:</strong> Which social media platform is known for microblogging with short messages?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q1" value="a"> Instagram</label></li>
+                            <li><label><input type="radio" name="q1" value="b"> Facebook</label></li>
+                            <li><label><input type="radio" name="q1" value="c"> X (Twitter)</label></li>
+                            <li><label><input type="radio" name="q1" value="d"> LinkedIn</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q1', 'c')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 2:</strong> Which platform uses subreddits for community-driven discussions?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q2" value="a"> Facebook</label></li>
+                            <li><label><input type="radio" name="q2" value="b"> Reddit</label></li>
+                            <li><label><input type="radio" name="q2" value="c"> Instagram</label></li>
+                            <li><label><input type="radio" name="q2" value="d"> LinkedIn</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q2', 'b')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 3:</strong> Which of the following is NOT listed as an advantage of social media?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q3" value="a"> Wider reach</label></li>
+                            <li><label><input type="radio" name="q3" value="b"> Guaranteed instant results</label></li>
+                            <li><label><input type="radio" name="q3" value="c"> Brand building</label></li>
+                            <li><label><input type="radio" name="q3" value="d"> Free to use</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q3', 'b')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 4:</strong> Which platform is primarily focused on professional networking?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q4" value="a"> Instagram</label></li>
+                            <li><label><input type="radio" name="q4" value="b"> Reddit</label></li>
+                            <li><label><input type="radio" name="q4" value="c"> TikTok</label></li>
+                            <li><label><input type="radio" name="q4" value="d"> LinkedIn</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q4', 'd')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 5:</strong> What is a key disadvantage of social media for businesses?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q5" value="a"> It's free to use</label></li>
+                            <li><label><input type="radio" name="q5" value="b"> Content can go viral</label></li>
+                            <li><label><input type="radio" name="q5" value="c"> Negative feedback is publicly visible</label></li>
+                            <li><label><input type="radio" name="q5" value="d"> It provides analytics</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q5', 'c')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Summary</h3>
+                <ul class="summary-list">
+                    <li>Major platforms include <strong>X (Twitter)</strong> for microblogging, <strong>Instagram</strong> for visual content, <strong>Facebook</strong> for broad social networking, <strong>LinkedIn</strong> for professional networking, and <strong>Reddit</strong> for community discussions.</li>
+                    <li><strong>Advantages</strong> include wider reach, direct customer connection, free usage, brand building, website traffic, and viral content potential.</li>
+                    <li><strong>Disadvantages</strong> include risk of negative feedback, embarrassment, time investment, and delayed results.</li>
+                    <li>Effective strategies include content calendars, platform-specific content, engagement, quality visuals, and analytics review.</li>
+                </ul>
+            </div>
+            <nav class="lesson-nav">
+                <a href="lesson4-ecommerce.html">&larr; Previous: E-Commerce</a>
+                <a href="lesson6-seo.html">Next: SEO &rarr;</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo"><span class="logo-icon">◈</span><span>ELEC 2 Learning Platform</span></div>
+                    <p>An interactive learning platform for Web Design, designed to support BSIT and ACT students in developing strong web design foundations.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column"><h4>Course</h4><ul><li><a href="../syllabus.html">Web Design Syllabus</a></li></ul></div>
+                    <div class="footer-column"><h4>Resources</h4><ul><li><a href="#">Lecture Notes</a></li><li><a href="#">Web Design Standards</a></li><li><a href="#">Reference Materials</a></li></ul></div>
+                    <div class="footer-column"><h4>Contact Instructor</h4><ul><li><strong>Jastine M. Gatdula</strong></li><li>College Instructor</li><li><a href="mailto:jgatdula@hccci.edu.ph">jgatdula@hccci.edu.ph</a></li><li>Campus: Surallah</li><li>Consultation: Friday 7AM-2:30PM</li></ul></div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div>
+                <div class="footer-meta"><span>Academic Year 2025-2026 | Second Semester</span></div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        Back to Top
+    </button>
+
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

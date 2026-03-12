@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson II: Data Communication - ELEC 2 Web Design</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+    
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><span class="logo-icon">◈</span></div>
+                <div class="system-title">
+                    <h1>ELEC 2 Learning Platform</h1>
+                    <span class="subtitle">HCCCI - College of Computer Studies</span>
+                </div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+                    <span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Course</a></li>
+                    <li><a href="../syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson II</span>
+                    <h2>Data Communication</h2>
+                    <p>Learn the fundamentals of data transmission, networking concepts, network types, topologies, and how information travels through the Internet.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);" onmouseover="this.style.background='#2c5282'; this.style.borderColor='#2c5282'" onmouseout="this.style.background='#1a365d'; this.style.borderColor='#1a365d'">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="lesson1-the-internet.html">&larr; Previous: The Internet</a></div>
+                <div class="nav-group"><a href="lesson3-internet-security.html">Next: Internet Security &rarr;</a></div>
+            </div>
+
+            <!-- Overview -->
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p><strong>Data transmission</strong> (also called digital transmission or digital communications) is the physical transfer of data &mdash; a digital bit stream &mdash; over a point-to-point or point-to-multipoint communication channel. Examples of such channels include copper wires, optical fibres, wireless communication channels, storage media, and computer buses. The data are represented as an electromagnetic signal, such as an electrical voltage, radio wave, microwave, or infrared signal.</p>
+                <div class="info-box">
+                    <strong>Analog vs. Digital:</strong> While analog transmission is the transfer of a continuously varying analog signal, digital communications is the transfer of discrete messages. The messages are either represented by a sequence of pulses by means of a line code (baseband transmission), or by a limited set of continuously varying wave forms (passband transmission), using a digital modulation method.
+                </div>
+            </div>
+
+            <!-- Learning Outcomes -->
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <p>At the end of this lesson, the student should be able to:</p>
+                <ul class="outcomes-list">
+                    <li>Explain fundamental networking concepts such as IP addressing, subnetting, and the differences between various network types (e.g., LAN, WAN).</li>
+                    <li>Describe various data transmission methods and protocols, including packet switching, circuit switching, and common protocols like TCP/IP.</li>
+                    <li>Identify common network problems and apply basic troubleshooting techniques to resolve issues.</li>
+                </ul>
+            </div>
+
+            <!-- Topic 1: 5 Basic Components -->
+            <div class="section-card">
+                <h3>1. Five Basic Components of Data Communication</h3>
+                <div class="lesson-image-container">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/OSI_Model_v1.svg/400px-OSI_Model_v1.svg.png" alt="OSI Model layers" loading="lazy">
+                    <p class="image-caption">Figure 2.1: The OSI Model &mdash; 7 layers of network communication (Public Domain, Wikimedia Commons)</p>
+                </div>
+                <p>Data transmitted may be digital messages originating from a data source (e.g., a computer or keyboard), or it may be an analog signal such as a phone call or a video signal, digitized into a bit-stream using pulse-code modulation (PCM) or more advanced source coding schemes. This source coding and decoding is carried out by codec equipment.</p>
+                <table class="syntax-table">
+                    <tr><th>#</th><th>Component</th><th>Description</th></tr>
+                    <tr><td>1</td><td>Data Source</td><td>Where the data originates</td></tr>
+                    <tr><td>2</td><td>Transmitter</td><td>Device used to transmit data</td></tr>
+                    <tr><td>3</td><td>Transmission Medium</td><td>Cables or non-cable (wireless)</td></tr>
+                    <tr><td>4</td><td>Receiver</td><td>Device used to receive data</td></tr>
+                    <tr><td>5</td><td>Destination</td><td>Where the data will be placed</td></tr>
+                </table>
+
+                <h4>Transmission Media Speed</h4>
+                <ul>
+                    <li><strong>Bandwidth:</strong> The amount of data which can be transmitted on a medium over a fixed amount of time (second). It is measured in Bits per Second or Baud.</li>
+                    <li><strong>Bits per Second (bps):</strong> A measure of transmission speed. The number of bits (0 or 1) which can be transmitted in a second.</li>
+                </ul>
+
+                <h4>Packets</h4>
+                <p>Transmissions are broken up into smaller units of data transmissions called <strong>packets</strong>. A data file is divided into packets. It does not matter what the transmission is &mdash; it could be a Word document, a PowerPoint, or an MP3.</p>
+            </div>
+
+            <!-- Topic 2: Transmission Direction -->
+            <div class="section-card">
+                <h3>2. Transmission Direction</h3>
+                <p>Data can flow in different directions depending on the type of communication system:</p>
+                <table class="syntax-table">
+                    <tr><th>Type</th><th>Direction</th><th>Description</th><th>Example</th></tr>
+                    <tr>
+                        <td>Simplex</td>
+                        <td>One direction only</td>
+                        <td>Data flows in one direction only, from sender to receiver</td>
+                        <td>Television broadcast, keyboard to computer</td>
+                    </tr>
+                    <tr>
+                        <td>Half Duplex</td>
+                        <td>Both directions, one at a time</td>
+                        <td>Data can flow in both directions, but only one direction at a time</td>
+                        <td>Walkie-talkie, CB radio</td>
+                    </tr>
+                    <tr>
+                        <td>Full Duplex</td>
+                        <td>Both directions simultaneously</td>
+                        <td>Data can be sent and received in both directions at once</td>
+                        <td>Telephone conversation, video call</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Topic 3: Communication Systems -->
+            <div class="section-card">
+                <h3>3. Examples of Communication Systems</h3>
+                <p>Modern communication systems rely on data communication technologies:</p>
+                <ul>
+                    <li>E-mail</li>
+                    <li>Voice Mail</li>
+                    <li>Fax</li>
+                    <li>Smart Phone</li>
+                    <li>Instant Messaging</li>
+                    <li>Telecommuting</li>
+                    <li>Video-conferencing</li>
+                    <li>Groupware</li>
+                    <li>Telephony</li>
+                    <li>E-Commerce</li>
+                    <li>The Internet</li>
+                    <li>The Web</li>
+                    <li>Global Positioning System (GPS)</li>
+                </ul>
+
+                <h4>Ethernet</h4>
+                <ul>
+                    <li>Developed at Xerox in 1976.</li>
+                    <li>First protocol approved as an industry standard protocol in 1983.</li>
+                    <li>LAN protocol used on bus and star topologies.</li>
+                    <li>Most popular LAN protocol.</li>
+                    <li>Inexpensive to implement.</li>
+                </ul>
+
+                <h4>TCP/IP</h4>
+                <ul>
+                    <li>Developed in 1973 for use on the ARPANET, which was a defense force research network.</li>
+                    <li>Adopted in 1983 as the Internet standard &mdash; all hosts on the Internet are required to use TCP/IP.</li>
+                    <li>Allows transfer of data using packet switching.</li>
+                </ul>
+            </div>
+
+            <!-- Topic 4: Network Types -->
+            <div class="section-card">
+                <h3>4. Network Types: LAN vs. WAN</h3>
+                <p>A <strong>network</strong> is a number of computers and peripheral devices connected together so as to be able to communicate (i.e., transfer data). Each device in a network is called a <strong>node</strong>. Terminals are data entry points which can also display information.</p>
+
+                <h4>The Three Types of Networks</h4>
+                <table class="syntax-table">
+                    <tr><th>Type</th><th>Full Name</th><th>Description</th></tr>
+                    <tr>
+                        <td>WAN</td>
+                        <td>Wide Area Network</td>
+                        <td>A network spread over a large geographic area. Data travels through telephone or cable lines, usually requires a modem. The world's largest WAN is the Internet.</td>
+                    </tr>
+                    <tr>
+                        <td>LAN</td>
+                        <td>Local Area Network</td>
+                        <td>A network confined to a small geographic area (a building or group of buildings). Data travels between network devices via network cables. The most common type is Ethernet.</td>
+                    </tr>
+                    <tr>
+                        <td>Peer-to-Peer</td>
+                        <td>Peer-to-Peer Network</td>
+                        <td>Usually very small networks where each workstation has equivalent capabilities and responsibilities. Does not require a switch or hub. Does not perform well under heavy data loads.</td>
+                    </tr>
+                </table>
+
+                <h4>Internet, Intranet, and Extranet</h4>
+                <table class="syntax-table">
+                    <tr><th>Type</th><th>Description</th></tr>
+                    <tr>
+                        <td>Internet</td>
+                        <td>Public/international network used to access information, e-shopping, e-banking, and email.</td>
+                    </tr>
+                    <tr>
+                        <td>Intranet</td>
+                        <td>Private network (LAN or WAN) used to share resources in a secure environment. Uses web pages (HTML to view) and TCP/IP protocols (to make connection).</td>
+                    </tr>
+                    <tr>
+                        <td>Extranet</td>
+                        <td>Intranet that has been extended to include access to or from selected external organizations such as customers, but not the general public. Connections are via leased lines or network interconnections.</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Topic 5: Transmission Media -->
+            <div class="section-card">
+                <h3>5. Transmission Media</h3>
+                <p>Transmission media are the physical pathways through which data travels in a network:</p>
+                <table class="syntax-table">
+                    <tr><th>Medium</th><th>Description</th></tr>
+                    <tr>
+                        <td>Twisted Pair</td>
+                        <td>Telephone cable &mdash; the most basic form of network cabling.</td>
+                    </tr>
+                    <tr>
+                        <td>Coaxial Cable</td>
+                        <td>Thick black cable used for higher bandwidth communications than twisted pair (e.g., Optus cable).</td>
+                    </tr>
+                    <tr>
+                        <td>Fibre Optic</td>
+                        <td>Data transferred through pulses of light. Extremely fast. Reduces interference in the network, allows for more bandwidth. Smaller and more fragile than copper cable.</td>
+                    </tr>
+                    <tr>
+                        <td>Non-Cable Methods</td>
+                        <td>Satellite, microwave, wireless, and Bluetooth transmissions.</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Topic 6: Network Hardware -->
+            <div class="section-card">
+                <h3>6. Network Hardware</h3>
+                <p>Networks require specialized hardware devices to function properly:</p>
+
+                <h4>Servers</h4>
+                <p>Servers help to manage the network and the resources of that network. On larger networks, servers commonly have specialized tasks:</p>
+                <table class="syntax-table">
+                    <tr><th>Server Type</th><th>Function</th></tr>
+                    <tr><td>File Server</td><td>Stores and manages files; contains the location and names of various drives, files, and folders on a network.</td></tr>
+                    <tr><td>Print Server</td><td>Manages printers and print jobs; contains the name and location of all printers on the network.</td></tr>
+                    <tr><td>Mail Server</td><td>Manages email for the network.</td></tr>
+                    <tr><td>Web Server</td><td>Manages web access; contains the programs, files, and Internet websites.</td></tr>
+                </table>
+
+                <h4>Routers</h4>
+                <p><strong>Routers</strong> connect multiple networks and are protocol independent. They can be used in place of a switch or bridge. Routers are specialized computers that send your messages and those of every other Internet user speeding to their destinations along thousands of pathways. Routers are crucial devices that let messages flow <em>between</em> networks, rather than within networks.</p>
+
+                <h4>Switches</h4>
+                <p><strong>Switches</strong> are smart hubs which transmit packets to the destination port only. Data travels faster through switches because data is not sequenced as it is in a hub. Information travels more efficiently through a switch because it travels directly to its destination as opposed to being broadcast to all PCs on the network hub.</p>
+
+                <h4>Hubs</h4>
+                <p><strong>Hubs</strong> are like double adapters/power boards in the home &mdash; except instead of plugging in extension cords, we are plugging in computers to allow them to communicate.</p>
+            </div>
+
+            <!-- Topic 7: Network Topologies -->
+                <div class="lesson-image-container">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/NetworkTopologies.svg/600px-NetworkTopologies.svg.png" alt="Network Topologies: Bus, Star, Ring, Mesh, Tree, and Fully Connected" loading="lazy">
+                    <p class="image-caption">Figure 2.2: Common Network Topologies &mdash; Bus, Star, Ring, Mesh, Tree (Public Domain, Wikimedia Commons)</p>
+                </div>
+            <div class="section-card">
+                <h3>7. Network Topologies</h3>
+                <p><strong>Network topology</strong> refers to the shape of a network, or the network's layout. How different nodes in a network are connected to each other and how they communicate are determined by the network's topology.</p>
+                <p>There are three basic topologies:</p>
+
+                <h4>1. Star Topology</h4>
+                <div class="lesson-image-container">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/8/84/Star_Topology.png" alt="Star Topology diagram" loading="lazy" style="max-height:350px;">
+                    <p class="image-caption">Figure 2.3: Star Topology &mdash; all devices connect to a central hub (CC BY-SA 3.0, Wikimedia Commons)</p>
+                </div>
+                <ul>
+                    <li>All devices are connected to a central hub.</li>
+                    <li>Nodes communicate across the network by passing data through the hub or switch.</li>
+                    <li>If the central hub fails, the entire network goes down.</li>
+                    <li>Easy to add new devices to the network.</li>
+                </ul>
+
+                <h4>2. Ring Topology</h4>
+                <ul>
+                    <li>All devices are connected to one another in the shape of a closed loop.</li>
+                    <li>Each device is connected directly to two other devices, one on either side of it.</li>
+                    <li>Data travels in one direction around the ring.</li>
+                    <li>If one device fails, it can disrupt the entire network.</li>
+                </ul>
+
+                <h4>3. Bus Topology</h4>
+                <ul>
+                    <li>All devices are connected to a central cable, called the <strong>bus</strong> or <strong>backbone</strong>.</li>
+                    <li>There are terminators at each end of the bus that stop the signal and keep it from traveling backwards.</li>
+                    <li>Easy to implement and extend.</li>
+                    <li>If the main cable fails, the entire network goes down.</li>
+                </ul>
+            </div>
+
+            <!-- Topic 8: IP Addresses -->
+            <div class="section-card">
+                <h3>8. IP Addresses</h3>
+                <p><strong>"IP"</strong> stands for Internet Protocol. IP Addresses serve as the location of websites on the Internet as well as the workstations that are connected to the web. IP addresses are made up of four sets of numbers called <strong>"Octets"</strong>.</p>
+                <p>There are two types of IP Addresses:</p>
+                <table class="syntax-table">
+                    <tr><th>Type</th><th>Description</th></tr>
+                    <tr>
+                        <td>Static IP Addresses</td>
+                        <td>Found only on servers and remain the same. A Domain Name Server assigns a "human readable" web address to each static IP address to make it more user-friendly.</td>
+                    </tr>
+                    <tr>
+                        <td>Temporary IP Addresses</td>
+                        <td>Found on PCs and constantly change each time the user logs on. Temporary IP addresses are assigned by an ISP (Internet Service Provider) each time you log on to the Internet.</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Topic 9: Firewalls -->
+            <div class="section-card">
+                <h3>9. Firewalls</h3>
+                <p>A <strong>firewall</strong> is software that can be loaded on to a network that serves as a barrier that keeps destructive forces away from a network of computers. Packets of data are analyzed against a set of criteria or standards called <strong>filters</strong>.</p>
+                <div class="warning-box">
+                    <strong>Important:</strong> Firewalls are essential for network security. They examine incoming and outgoing traffic and block unauthorized access while allowing legitimate communication to pass through.
+                </div>
+            </div>
+
+            <!-- Topic 10: How Information Travels -->
+            <div class="section-card">
+                <h3>10. How Information Travels Through the Internet</h3>
+                <p>A page on the Internet &mdash; whether it's full of words, images, or both &mdash; doesn't come to you in one shipment. It's translated into digital information, chopped into <strong>1500-byte pieces called packets</strong>, and sent to you like a puzzle that needs to be reassembled.</p>
+                
+                <p>When you connect to a website through an ISP and start exchanging information, there isn't a fixed connection between your computer and the Web server computer hosting the website. Instead, information is exchanged using the <strong>best possible path at that particular time</strong>. Special computers called <strong>routers</strong> determine these paths, avoiding slow links and favoring fast ones.</p>
+
+                <div class="info-box">
+                    <strong>Packet Switching:</strong> This method of data transmission is called packet switching. Each packet may take a different route to reach the destination, where all packets are reassembled in the correct order. This is more efficient than circuit switching, where a dedicated connection is maintained for the entire communication session.
+                </div>
+            </div>
+
+            <!-- Knowledge Check Quiz -->
+            <div class="section-card">
+                <h3>Knowledge Check</h3>
+                <div class="quiz-section">
+                    <div class="quiz-question">
+                        <p><strong>Question 1:</strong> What type of transmission allows data to flow in both directions simultaneously?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q1" value="a"> Simplex</label></li>
+                            <li><label><input type="radio" name="q1" value="b"> Half Duplex</label></li>
+                            <li><label><input type="radio" name="q1" value="c"> Full Duplex</label></li>
+                            <li><label><input type="radio" name="q1" value="d"> Multiplex</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q1', 'c')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    
+                    <div class="quiz-question">
+                        <p><strong>Question 2:</strong> Which network type spans a large geographic area and includes the Internet?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q2" value="a"> LAN</label></li>
+                            <li><label><input type="radio" name="q2" value="b"> WAN</label></li>
+                            <li><label><input type="radio" name="q2" value="c"> Peer-to-Peer</label></li>
+                            <li><label><input type="radio" name="q2" value="d"> Intranet</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q2', 'b')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <p><strong>Question 3:</strong> In which topology are all devices connected to a central hub?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q3" value="a"> Ring</label></li>
+                            <li><label><input type="radio" name="q3" value="b"> Bus</label></li>
+                            <li><label><input type="radio" name="q3" value="c"> Star</label></li>
+                            <li><label><input type="radio" name="q3" value="d"> Mesh</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q3', 'c')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <p><strong>Question 4:</strong> What transmission medium uses pulses of light for extremely fast data transfer?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q4" value="a"> Twisted Pair</label></li>
+                            <li><label><input type="radio" name="q4" value="b"> Coaxial Cable</label></li>
+                            <li><label><input type="radio" name="q4" value="c"> Fibre Optic</label></li>
+                            <li><label><input type="radio" name="q4" value="d"> Bluetooth</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q4', 'c')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <p><strong>Question 5:</strong> What size are data packets typically broken into when traveling through the Internet?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q5" value="a"> 150 bytes</label></li>
+                            <li><label><input type="radio" name="q5" value="b"> 1500 bytes</label></li>
+                            <li><label><input type="radio" name="q5" value="c"> 15000 bytes</label></li>
+                            <li><label><input type="radio" name="q5" value="d"> 1 megabyte</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q5', 'b')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summary -->
+            <div class="section-card">
+                <h3>Summary</h3>
+                <ul class="summary-list">
+                    <li><strong>Data communication</strong> is the physical transfer of digital data over communication channels (copper wires, fibre optic, wireless).</li>
+                    <li>The five basic components are: Data Source, Transmitter, Transmission Medium, Receiver, and Destination.</li>
+                    <li><strong>Bandwidth</strong> measures the amount of data transmitted per second (bps).</li>
+                    <li>Transmission directions include <strong>Simplex</strong> (one-way), <strong>Half Duplex</strong> (alternating), and <strong>Full Duplex</strong> (simultaneous).</li>
+                    <li><strong>LAN</strong> covers a small area; <strong>WAN</strong> covers a large area; <strong>Peer-to-Peer</strong> is for small networks.</li>
+                    <li><strong>Internet</strong> is public; <strong>Intranet</strong> is private; <strong>Extranet</strong> extends intranet to selected external users.</li>
+                    <li>Transmission media include twisted pair, coaxial cable, fibre optic, and wireless methods.</li>
+                    <li>Network hardware includes <strong>servers</strong> (file, print, mail, web), <strong>routers</strong>, <strong>switches</strong>, and <strong>hubs</strong>.</li>
+                    <li>Three basic topologies: <strong>Star</strong>, <strong>Ring</strong>, and <strong>Bus</strong>.</li>
+                    <li><strong>IP addresses</strong> can be static (servers) or temporary (PCs), made up of four octets.</li>
+                    <li><strong>Firewalls</strong> protect networks by filtering packets against security criteria.</li>
+                    <li>Internet data travels as <strong>1500-byte packets</strong>, routed through the best available path.</li>
+                </ul>
+            </div>
+
+            <nav class="lesson-nav">
+                <a href="lesson1-the-internet.html">&larr; Previous: The Internet</a>
+                <a href="lesson3-internet-security.html">Next: Internet Security &rarr;</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo"><span class="logo-icon">◈</span><span>ELEC 2 Learning Platform</span></div>
+                    <p>An interactive learning platform for Web Design, designed to support BSIT and ACT students in developing strong web design foundations.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column"><h4>Course</h4><ul><li><a href="../syllabus.html">Web Design Syllabus</a></li></ul></div>
+                    <div class="footer-column"><h4>Resources</h4><ul><li><a href="#">Lecture Notes</a></li><li><a href="#">Web Design Standards</a></li><li><a href="#">Reference Materials</a></li></ul></div>
+                    <div class="footer-column"><h4>Contact Instructor</h4><ul><li><strong>Jastine M. Gatdula</strong></li><li>College Instructor</li><li><a href="mailto:jgatdula@hccci.edu.ph">jgatdula@hccci.edu.ph</a></li><li>Campus: Surallah</li><li>Consultation: Friday 7AM-2:30PM</li></ul></div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div>
+                <div class="footer-meta"><span>Academic Year 2025-2026 | Second Semester</span></div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        Back to Top
+    </button>
+
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

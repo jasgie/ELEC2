@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson III: Internet Security - ELEC 2 Web Design</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+    
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><span class="logo-icon">◈</span></div>
+                <div class="system-title">
+                    <h1>ELEC 2 Learning Platform</h1>
+                    <span class="subtitle">HCCCI - College of Computer Studies</span>
+                </div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+                    <span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Course</a></li>
+                    <li><a href="../syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson III</span>
+                    <h2>Internet Security</h2>
+                    <p>Explore cybersecurity threats, malware types, phishing attacks, social engineering, and best practices for protecting data and privacy online.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);" onmouseover="this.style.background='#2c5282'; this.style.borderColor='#2c5282'" onmouseout="this.style.background='#1a365d'; this.style.borderColor='#1a365d'">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+    <main class="lesson-content">
+        <div class="container">
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="lesson2-data-communication.html">&larr; Previous: Data Communication</a></div>
+                <div class="nav-group"><a href="lesson4-ecommerce.html">Next: E-Commerce &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>Internet security is a critical aspect of web design and digital communication. As the Internet continues to grow, so do the threats posed by cybercriminals. This lesson covers the various types of malware, phishing attacks, ransomware, social engineering tactics, and the best practices for safeguarding data and maintaining privacy online.</p>
+                <div class="info-box">
+                    <strong>Why It Matters:</strong> As web designers and digital professionals, understanding internet security is essential not only for protecting personal data but also for designing websites that safeguard user information and build trust.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <p>At the end of this lesson, the student should be able to:</p>
+                <ul class="outcomes-list">
+                    <li>Identify common cybersecurity threats and recognize their potential impact on individuals and organizations.</li>
+                    <li>Describe effective strategies and practices for protecting personal and organizational data online.</li>
+                    <li>Demonstrate awareness of privacy settings and data protection measures relevant to internet usage.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>1. What is Internet Security?</h3>
+                <p>Internet security encompasses the measures and practices designed to protect data, networks, and systems from unauthorized access, attacks, and damage. It involves understanding the landscape of cyber threats and implementing strategies to mitigate risks.</p>
+                <p>The importance of internet security cannot be overstated. With increasing reliance on digital platforms for communication, commerce, and information sharing, the potential consequences of security breaches &mdash; including financial loss, data theft, and reputational damage &mdash; are significant.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>2. Common Cybersecurity Threats</h3>
+                <p>Cybersecurity threats come in many forms, each with different methods of attack and potential impacts:</p>
+
+                <h4>Malware</h4>
+                <p><strong>Malware</strong> (malicious software) is any software intentionally designed to cause damage to a computer, server, client, or computer network. Types of malware include:</p>
+                <table class="syntax-table">
+                    <tr><th>Type</th><th>Description</th></tr>
+                    <tr><td>Viruses</td><td>Programs that attach themselves to legitimate files and spread when files are shared. They can corrupt or delete data and slow down systems.</td></tr>
+                    <tr><td>Worms</td><td>Self-replicating programs that spread across networks without user interaction, consuming bandwidth and overloading systems.</td></tr>
+                    <tr><td>Trojans</td><td>Disguised as legitimate software, trojans create backdoors for attackers to access systems and steal data.</td></tr>
+                    <tr><td>Ransomware</td><td>Encrypts user files and demands payment for decryption. Can spread through phishing emails, malicious downloads, or exploiting vulnerabilities.</td></tr>
+                    <tr><td>Adware</td><td>Software that automatically displays or downloads advertisements, often bundled with free software.</td></tr>
+                    <tr><td>Spyware</td><td>Software that secretly monitors user activity, collecting sensitive information like passwords and credit card numbers.</td></tr>
+                </table>
+
+                <h4>Phishing</h4>
+                <p><strong>Phishing</strong> is a type of social engineering attack where attackers impersonate legitimate entities to trick individuals into revealing sensitive information. Types of phishing include:</p>
+                <table class="syntax-table">
+                    <tr><th>Type</th><th>Description</th></tr>
+                    <tr><td>Email Phishing</td><td>Mass emails that appear to come from trusted sources, containing malicious links or attachments.</td></tr>
+                    <tr><td>Spear Phishing</td><td>Targeted attacks focused on specific individuals or organizations, using personalized information to appear more convincing.</td></tr>
+                    <tr><td>Whaling</td><td>Phishing attacks specifically targeting high-profile individuals such as executives and senior management.</td></tr>
+                </table>
+
+                <h4>Man-in-the-Middle (MitM) Attacks</h4>
+                <p>In a MitM attack, the attacker secretly intercepts and potentially alters communication between two parties who believe they are communicating directly with each other.</p>
+
+                <h4>Password Attacks</h4>
+                <p>Attackers use various methods to crack passwords, including brute force attacks (trying many combinations), dictionary attacks (trying common words), and credential stuffing (using leaked credentials from other breaches).</p>
+            </div>
+
+            <div class="section-card">
+                <h3>3. Social Engineering</h3>
+                <p><strong>Social engineering</strong> is the psychological manipulation of people into performing actions or divulging confidential information. It exploits human trust and behavior rather than technical vulnerabilities.</p>
+                
+                <h4>Types of Social Engineering</h4>
+                <table class="syntax-table">
+                    <tr><th>Category</th><th>Type</th><th>Description</th></tr>
+                    <tr><td>Human-based</td><td>Pretexting</td><td>Creating a fabricated scenario to obtain information from a target. The attacker assumes a false identity to gain trust.</td></tr>
+                    <tr><td>Human-based</td><td>Baiting</td><td>Leaving infected physical media (like USB drives) in public places, hoping someone will pick it up and use it.</td></tr>
+                    <tr><td>Human-based</td><td>Vishing</td><td>Voice phishing &mdash; using phone calls to impersonate legitimate entities and extract sensitive information.</td></tr>
+                    <tr><td>Computer-based</td><td>Phishing emails</td><td>Sending deceptive emails designed to trick recipients into clicking malicious links or providing credentials.</td></tr>
+                    <tr><td>Social-based</td><td>Impersonation</td><td>Using social media and online platforms to impersonate trusted individuals or organizations.</td></tr>
+                </table>
+
+                <div class="warning-box">
+                    <strong>Remember:</strong> Social engineering attacks rely on human error, not technical vulnerabilities. Always verify the identity of anyone requesting sensitive information, even if they appear to be from a trusted organization.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>4. Security Best Practices</h3>
+                <p>Protecting yourself and your organization requires implementing multiple layers of security:</p>
+
+                <h4>Strong Passwords</h4>
+                <ul>
+                    <li>Use a combination of uppercase and lowercase letters, numbers, and special characters.</li>
+                    <li>Make passwords at least 12 characters long.</li>
+                    <li>Avoid using personal information, common words, or sequential patterns.</li>
+                    <li>Use different passwords for different accounts.</li>
+                    <li>Consider using a password manager to securely store and generate passwords.</li>
+                </ul>
+
+                <h4>Two-Factor Authentication (2FA)</h4>
+                <p>Two-factor authentication adds an extra layer of security by requiring two forms of verification before granting access. This typically combines something you know (password) with something you have (phone) or something you are (biometrics).</p>
+
+                <h4>VPN (Virtual Private Network)</h4>
+                <p>A VPN creates an encrypted tunnel for your internet traffic, protecting your data from interception, especially on public Wi-Fi networks. It masks your IP address and location, providing an additional layer of privacy.</p>
+
+                <h4>Phishing Awareness</h4>
+                <ul>
+                    <li>Verify the sender's email address carefully before clicking links or downloading attachments.</li>
+                    <li>Look for signs of phishing: urgent language, spelling errors, suspicious URLs.</li>
+                    <li>Never provide sensitive information through email or unsolicited phone calls.</li>
+                    <li>When in doubt, contact the organization directly through official channels.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>5. Data Encryption</h3>
+                <div class="lesson-image-container">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Public_key_encryption.svg/400px-Public_key_encryption.svg.png" alt="Public Key Encryption diagram" loading="lazy">
+                    <p class="image-caption">Figure 3.1: Public-Key Encryption &mdash; Alice encrypts with Bob&rsquo;s public key; only Bob can decrypt with his private key (Public Domain, Wikimedia Commons)</p>
+                </div>
+                <p><strong>Encryption</strong> is the process of converting readable data (plaintext) into an unreadable format (ciphertext) using an algorithm and a key. Only authorized parties with the correct decryption key can access the original data.</p>
+                <p>Encryption is essential for:</p>
+                <ul>
+                    <li>Protecting sensitive data during transmission (e.g., HTTPS for websites)</li>
+                    <li>Securing stored data on devices and servers</li>
+                    <li>Ensuring the privacy of communications (e.g., end-to-end encryption in messaging)</li>
+                    <li>Complying with data protection regulations</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>6. Secure Data Storage</h3>
+                <p>Secure data storage involves protecting data at rest from unauthorized access, theft, or damage:</p>
+                <ul>
+                    <li>Encrypt sensitive files and databases.</li>
+                    <li>Implement access controls to limit who can view or modify data.</li>
+                    <li>Maintain regular backups in separate, secure locations.</li>
+                    <li>Use secure cloud storage services with strong encryption and authentication.</li>
+                    <li>Regularly audit data access and storage practices.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>7. Privacy Policies</h3>
+                <p><strong>Privacy policies</strong> are legal documents that inform users about how their personal data is collected, used, stored, and protected. Key elements include:</p>
+                <ul>
+                    <li>What personal data is collected and why</li>
+                    <li>How the data is used and processed</li>
+                    <li>Who the data may be shared with</li>
+                    <li>How long the data is retained</li>
+                    <li>Users' rights regarding their data (access, correction, deletion)</li>
+                    <li>Security measures in place to protect data</li>
+                    <li>Contact information for privacy-related inquiries</li>
+                </ul>
+                <div class="info-box">
+                    <strong>Web Design Connection:</strong> As a web designer, you must ensure that websites you create include proper privacy policies and implement data protection measures such as secure forms, HTTPS, and cookie consent mechanisms.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Knowledge Check</h3>
+                <div class="quiz-section">
+                    <div class="quiz-question">
+                        <p><strong>Question 1:</strong> Which type of malware encrypts user files and demands payment?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q1" value="a"> Virus</label></li>
+                            <li><label><input type="radio" name="q1" value="b"> Worm</label></li>
+                            <li><label><input type="radio" name="q1" value="c"> Ransomware</label></li>
+                            <li><label><input type="radio" name="q1" value="d"> Adware</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q1', 'c')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 2:</strong> What type of phishing targets high-profile executives?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q2" value="a"> Email Phishing</label></li>
+                            <li><label><input type="radio" name="q2" value="b"> Spear Phishing</label></li>
+                            <li><label><input type="radio" name="q2" value="c"> Smishing</label></li>
+                            <li><label><input type="radio" name="q2" value="d"> Whaling</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q2', 'd')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 3:</strong> What does 2FA stand for?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q3" value="a"> Two-Factor Authentication</label></li>
+                            <li><label><input type="radio" name="q3" value="b"> Two-File Authorization</label></li>
+                            <li><label><input type="radio" name="q3" value="c"> Two-Firewall Access</label></li>
+                <div class="lesson-image-container">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Firewall.png/500px-Firewall.png" alt="Firewall illustration" loading="lazy">
+                    <p class="image-caption">Figure 3.2: Firewall &mdash; a security barrier between a trusted internal network and the Internet (Wikimedia Commons)</p>
+                </div>
+                            <li><label><input type="radio" name="q3" value="d"> Two-Form Application</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q3', 'a')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 4:</strong> What is the primary purpose of a VPN?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q4" value="a"> Speed up internet connection</label></li>
+                            <li><label><input type="radio" name="q4" value="b"> Block advertisements</label></li>
+                            <li><label><input type="radio" name="q4" value="c"> Create an encrypted tunnel for internet traffic</label></li>
+                            <li><label><input type="radio" name="q4" value="d"> Store passwords securely</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q4', 'c')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 5:</strong> Which social engineering technique involves leaving infected USB drives in public places?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q5" value="a"> Pretexting</label></li>
+                            <li><label><input type="radio" name="q5" value="b"> Vishing</label></li>
+                            <li><label><input type="radio" name="q5" value="c"> Baiting</label></li>
+                            <li><label><input type="radio" name="q5" value="d"> Phishing</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q5', 'c')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Summary</h3>
+                <ul class="summary-list">
+                    <li><strong>Malware</strong> includes viruses, worms, trojans, ransomware, adware, and spyware &mdash; each with different attack methods.</li>
+                    <li><strong>Phishing</strong> attacks (email, spear, whaling) impersonate trusted entities to steal sensitive information.</li>
+                    <li><strong>Social engineering</strong> exploits human psychology through pretexting, baiting, vishing, and impersonation.</li>
+                    <li><strong>Security best practices</strong> include strong passwords, 2FA, VPN usage, and phishing awareness.</li>
+                    <li><strong>Encryption</strong> converts data into unreadable format to protect it during transmission and storage.</li>
+                    <li><strong>Secure data storage</strong> requires encryption, access controls, backups, and regular audits.</li>
+                    <li><strong>Privacy policies</strong> are essential legal documents that inform users about data handling practices.</li>
+                </ul>
+            </div>
+            <nav class="lesson-nav">
+                <a href="lesson2-data-communication.html">&larr; Previous: Data Communication</a>
+                <a href="lesson4-ecommerce.html">Next: E-Commerce &rarr;</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo"><span class="logo-icon">◈</span><span>ELEC 2 Learning Platform</span></div>
+                    <p>An interactive learning platform for Web Design, designed to support BSIT and ACT students in developing strong web design foundations.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column"><h4>Course</h4><ul><li><a href="../syllabus.html">Web Design Syllabus</a></li></ul></div>
+                    <div class="footer-column"><h4>Resources</h4><ul><li><a href="#">Lecture Notes</a></li><li><a href="#">Web Design Standards</a></li><li><a href="#">Reference Materials</a></li></ul></div>
+                    <div class="footer-column"><h4>Contact Instructor</h4><ul><li><strong>Jastine M. Gatdula</strong></li><li>College Instructor</li><li><a href="mailto:jgatdula@hccci.edu.ph">jgatdula@hccci.edu.ph</a></li><li>Campus: Surallah</li><li>Consultation: Friday 7AM-2:30PM</li></ul></div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div>
+                <div class="footer-meta"><span>Academic Year 2025-2026 | Second Semester</span></div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        Back to Top
+    </button>
+
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

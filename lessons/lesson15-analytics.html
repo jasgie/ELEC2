@@ -1,0 +1,335 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson XV: Web Analytics - ELEC 2 Web Design</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><span class="logo-icon">◈</span></div>
+                <div class="system-title"><h1>ELEC 2 Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Course</a></li>
+                    <li><a href="../syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson XV</span>
+                    <h2>Web Analytics</h2>
+                    <p>Learn how to use web analytics tools to track website performance, understand user behavior, and optimize your web design for better results.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);" onmouseover="this.style.background='#2c5282'; this.style.borderColor='#2c5282'" onmouseout="this.style.background='#1a365d'; this.style.borderColor='#1a365d'">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+    <main class="lesson-content">
+        <div class="container">
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="lesson14-legal-ethics.html">&larr; Previous: Legal & Ethics</a></div>
+                <div class="nav-group"><a href="lesson16-final-project.html">Next: Final Project &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <div class="lesson-image-container">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Google_Analytics_Logo.svg/400px-Google_Analytics_Logo.svg.png" alt="Google Analytics logo" loading="lazy" style="max-height:100px;" onerror="this.style.display='none'">
+                    <p class="image-caption">Figure 15.1: Web analytics tools track user behavior, engagement, and conversion rates (Wikimedia Commons)</p>
+                </div>
+
+                <p>Web analytics is the collection, measurement, analysis, and reporting of website data to understand and optimize web usage. Analytics help web designers and businesses make data-driven decisions about design, content, and marketing strategies. By understanding how users interact with a website, designers can create more effective and engaging experiences.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <ul class="outcomes-list">
+                    <li>Identify the key components and types of web analytics, including on-site and off-site analytics.</li>
+                    <li>Explain how web analytics tools provide actionable insights to optimize website performance.</li>
+                    <li>Apply web analytics to analyze and improve a website's design, user engagement, and conversion rates.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>1. Understanding Web Analytics</h3>
+                <p>Web analytics involves collecting and analyzing data about website visitors and their behavior. The data is typically collected through:</p>
+                <ul>
+                    <li><strong>JavaScript Tags:</strong> Small code snippets embedded in web pages that track user interactions.</li>
+                    <li><strong>Cookies:</strong> Small files stored on users' browsers to track sessions, preferences, and returning visits.</li>
+                    <li><strong>Server Logs:</strong> Records of all requests made to the web server, including pages viewed and resources accessed.</li>
+                    <li><strong>Session Recording:</strong> Tools that record user sessions to show exactly how visitors interact with pages.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>2. Types of Web Analytics</h3>
+                <table class="syntax-table">
+                    <tr><th>Type</th><th>Focus</th><th>Data Collected</th></tr>
+                    <tr>
+                        <td>On-Site Analytics</td>
+                        <td>Measures user behavior within the website</td>
+                        <td>Page views, session duration, bounce rate, click patterns, scroll depth, conversion paths, form completions</td>
+                    </tr>
+                    <tr>
+                        <td>Off-Site Analytics</td>
+                        <td>Measures website presence across the broader internet</td>
+                        <td>Share of voice, search engine rankings, social media mentions, backlink quantity/quality, competitive analysis</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>3. Web Analytics Tools</h3>
+
+                <h4>Google Analytics</h4>
+                <p>The most widely used web analytics platform, offering comprehensive tracking and reporting:</p>
+                <ul>
+                    <li><strong>Real-Time Tracking:</strong> Monitor active users, traffic sources, and interactions as they happen.</li>
+                    <li><strong>Audience Reports:</strong> Demographics (age, gender), geography, device types, browser usage, new vs. returning visitors.</li>
+                    <li><strong>Behavior Reports:</strong> Page views, session duration, site content performance, site speed, and user flow.</li>
+                    <li><strong>Acquisition Reports:</strong> Traffic sources (organic, paid, social, referral, direct) and campaign performance.</li>
+                    <li><strong>Conversion Tracking:</strong> Set up goals and track conversion funnels, e-commerce transactions, and events.</li>
+                    <li><strong>Free Tier:</strong> Powerful free version suitable for most websites.</li>
+                </ul>
+
+                <h4>Adobe Analytics</h4>
+                <p>An enterprise-level analytics platform for advanced data analysis:</p>
+                <ul>
+                    <li><strong>Advanced Segmentation:</strong> Create complex audience segments for deep analysis.</li>
+                    <li><strong>Predictive Analytics:</strong> AI-powered predictions about future user behavior and trends.</li>
+                    <li><strong>Cross-Channel Analysis:</strong> Track user journeys across web, mobile, social, and offline channels.</li>
+                    <li><strong>Real-Time Data:</strong> Immediate access to data for time-sensitive decision-making.</li>
+                    <li><strong>Enterprise Integration:</strong> Integrates with other Adobe Experience Cloud products.</li>
+                </ul>
+
+                <h4>Mixpanel</h4>
+                <p>Focused on product analytics and user behavior tracking:</p>
+                <ul>
+                    <li><strong>Event-Based Tracking:</strong> Tracks specific user actions (clicks, form submissions, purchases) rather than just page views.</li>
+                    <li><strong>Funnel Analysis:</strong> Visualize conversion funnels to identify where users drop off.</li>
+                    <li><strong>Retention Analysis:</strong> Measure how well you retain users over time.</li>
+                    <li><strong>A/B Testing:</strong> Built-in experimentation tools for testing different variations.</li>
+                </ul>
+
+                <h4>Crazy Egg</h4>
+                <p>Specializes in visual analytics and user behavior visualization:</p>
+                <ul>
+                    <li><strong>Heatmaps:</strong> Visual representations of where users click, tap, and scroll on your pages.</li>
+                    <li><strong>Scroll Maps:</strong> Show how far users scroll down each page, revealing content visibility.</li>
+                    <li><strong>Session Recordings:</strong> Watch individual user sessions to see exactly how people interact with your site.</li>
+                    <li><strong>A/B Testing:</strong> Test different page variations to improve conversions.</li>
+                </ul>
+
+                <table class="syntax-table">
+                    <tr><th>Tool</th><th>Best For</th><th>Key Strength</th><th>Pricing</th></tr>
+                    <tr><td>Google Analytics</td><td>Overall website analytics</td><td>Comprehensive, free, widely supported</td><td>Free (GA4) / Premium available</td></tr>
+                    <tr><td>Adobe Analytics</td><td>Enterprise-level analysis</td><td>Advanced segmentation, predictive AI</td><td>Enterprise pricing (custom)</td></tr>
+                    <tr><td>Mixpanel</td><td>Product analytics</td><td>Event-based tracking, retention analysis</td><td>Free tier / Paid plans</td></tr>
+                    <tr><td>Crazy Egg</td><td>Visual behavior analysis</td><td>Heatmaps, scroll maps, session recordings</td><td>Paid (from ~$29/month)</td></tr>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>4. Key Website Metrics</h3>
+                <table class="syntax-table">
+                    <tr><th>Metric</th><th>Definition</th><th>Why It Matters</th></tr>
+                    <tr>
+                        <td>Page Views</td>
+                        <td>Total number of times a page is viewed (including repeat views by the same user).</td>
+                        <td>Indicates overall traffic and content popularity. High page views suggest engaging content.</td>
+                    </tr>
+                    <tr>
+                        <td>Unique Visitors</td>
+                        <td>Number of distinct individuals who visit the site during a specified time period.</td>
+                        <td>Shows the actual reach of your website. More meaningful than page views for audience size.</td>
+                    </tr>
+                    <tr>
+                        <td>Bounce Rate</td>
+                        <td>Percentage of visitors who leave after viewing only one page without any interaction.</td>
+                        <td>High bounce rate may indicate poor content relevance, slow loading, or bad UX. Industry average: 40-60%.</td>
+                    </tr>
+                    <tr>
+                        <td>Average Session Duration</td>
+                        <td>The average time a visitor spends on the website during a single session.</td>
+                        <td>Longer sessions indicate more engagement. Compare against industry benchmarks.</td>
+                    </tr>
+                    <tr>
+                        <td>Conversion Rate</td>
+                        <td>Percentage of visitors who complete a desired action (purchase, sign-up, download).</td>
+                        <td>The most important metric for business goals. Average e-commerce conversion: 2-3%.</td>
+                    </tr>
+                    <tr>
+                        <td>Traffic Sources</td>
+                        <td>Where visitors come from: organic search, paid ads, social media, referral, or direct.</td>
+                        <td>Helps allocate marketing budget and understand which channels are most effective.</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>5. Optimizing Website Performance</h3>
+                <p>Use analytics data to drive improvements in website design and performance:</p>
+
+                <h4>Reducing Bounce Rate</h4>
+                <ul>
+                    <li>Improve page load speed (aim for under 3 seconds).</li>
+                    <li>Ensure content matches user expectations from search results and ads.</li>
+                    <li>Use clear calls-to-action to guide users to next steps.</li>
+                    <li>Optimize for mobile devices.</li>
+                </ul>
+
+                <h4>Increasing Session Duration</h4>
+                <ul>
+                    <li>Create engaging, relevant content that answers user questions.</li>
+                    <li>Add internal links to related content.</li>
+                    <li>Use multimedia (videos, infographics) to increase engagement.</li>
+                    <li>Improve site navigation to encourage exploration.</li>
+                </ul>
+
+                <h4>Improving Conversion Rate</h4>
+                <ul>
+                    <li>A/B test different designs, copy, and calls-to-action.</li>
+                    <li>Simplify forms and checkout processes.</li>
+                    <li>Build trust with testimonials, reviews, and security badges.</li>
+                    <li>Use urgency and scarcity appropriately (not manipulatively).</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>6. E-Commerce Benchmarks</h3>
+                <p>Key benchmarks for e-commerce websites to measure against:</p>
+                <table class="syntax-table">
+                    <tr><th>Metric</th><th>Industry Benchmark</th><th>What to Track</th></tr>
+                    <tr><td>Conversion Rate</td><td>2-3% average</td><td>Purchases / Total Visitors</td></tr>
+                    <tr><td>Cart Abandonment Rate</td><td>~70% average</td><td>Carts created but not purchased</td></tr>
+                    <tr><td>Average Order Value</td><td>Varies by industry</td><td>Total revenue / Number of orders</td></tr>
+                    <tr><td>Customer Lifetime Value</td><td>Varies by industry</td><td>Average purchase value &times; frequency &times; lifespan</td></tr>
+                    <tr><td>Page Load Time</td><td>Under 3 seconds</td><td>Time from request to fully loaded page</td></tr>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>Knowledge Check</h3>
+                <div class="quiz-section">
+                    <div class="quiz-question">
+                        <p><strong>Question 1:</strong> Which tool specializes in heatmaps and session recordings?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q1" value="a"> Google Analytics</label></li>
+                            <li><label><input type="radio" name="q1" value="b"> Adobe Analytics</label></li>
+                            <li><label><input type="radio" name="q1" value="c"> Mixpanel</label></li>
+                            <li><label><input type="radio" name="q1" value="d"> Crazy Egg</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q1', 'd')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 2:</strong> What is bounce rate?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q2" value="a"> How fast a page loads</label></li>
+                            <li><label><input type="radio" name="q2" value="b"> Percentage of visitors who leave after one page</label></li>
+                            <li><label><input type="radio" name="q2" value="c"> Number of page views per session</label></li>
+                            <li><label><input type="radio" name="q2" value="d"> Time spent on the website</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q2', 'b')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 3:</strong> What is the average e-commerce conversion rate?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q3" value="a"> 0.5-1%</label></li>
+                            <li><label><input type="radio" name="q3" value="b"> 2-3%</label></li>
+                            <li><label><input type="radio" name="q3" value="c"> 10-15%</label></li>
+                            <li><label><input type="radio" name="q3" value="d"> 25-30%</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q3', 'b')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 4:</strong> Which analytics type measures website presence across the broader internet?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q4" value="a"> On-Site Analytics</label></li>
+                            <li><label><input type="radio" name="q4" value="b"> Off-Site Analytics</label></li>
+                            <li><label><input type="radio" name="q4" value="c"> Real-Time Analytics</label></li>
+                            <li><label><input type="radio" name="q4" value="d"> Predictive Analytics</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q4', 'b')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 5:</strong> What is the recommended maximum page load time?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q5" value="a"> Under 1 second</label></li>
+                            <li><label><input type="radio" name="q5" value="b"> Under 3 seconds</label></li>
+                            <li><label><input type="radio" name="q5" value="c"> Under 10 seconds</label></li>
+                            <li><label><input type="radio" name="q5" value="d"> Under 30 seconds</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q5', 'b')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Summary</h3>
+                <ul class="summary-list">
+                    <li>Web analytics involves collecting and analyzing data about website visitors through JavaScript tags, cookies, server logs, and session recording.</li>
+                    <li><strong>On-site analytics</strong> measures behavior within the site; <strong>off-site analytics</strong> measures presence across the internet.</li>
+                    <li>Key tools: <strong>Google Analytics</strong> (comprehensive, free), <strong>Adobe Analytics</strong> (enterprise), <strong>Mixpanel</strong> (product analytics), <strong>Crazy Egg</strong> (visual analytics).</li>
+                    <li>Essential metrics include <strong>page views</strong>, <strong>bounce rate</strong> (40-60% average), <strong>session duration</strong>, and <strong>conversion rate</strong> (2-3% e-commerce average).</li>
+                    <li>Use analytics data to optimize performance: reduce bounce rate, increase session duration, and improve conversion rates.</li>
+                </ul>
+            </div>
+            <nav class="lesson-nav">
+                <a href="lesson14-legal-ethics.html">&larr; Previous: Legal & Ethics</a>
+                <a href="lesson16-final-project.html">Next: Final Project &rarr;</a>
+            </nav>
+        </div>
+    </main>
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo"><span class="logo-icon">◈</span><span>ELEC 2 Learning Platform</span></div>
+                    <p>An interactive learning platform for Web Design, designed to support BSIT and ACT students in developing strong web design foundations.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column"><h4>Course</h4><ul><li><a href="../syllabus.html">Web Design Syllabus</a></li></ul></div>
+                    <div class="footer-column"><h4>Resources</h4><ul><li><a href="#">Lecture Notes</a></li><li><a href="#">Web Design Standards</a></li><li><a href="#">Reference Materials</a></li></ul></div>
+                    <div class="footer-column"><h4>Contact Instructor</h4><ul><li><strong>Jastine M. Gatdula</strong></li><li>College Instructor</li><li><a href="mailto:jgatdula@hccci.edu.ph">jgatdula@hccci.edu.ph</a></li><li>Campus: Surallah</li><li>Consultation: Friday 7AM-2:30PM</li></ul></div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div>
+                <div class="footer-meta"><span>Academic Year 2025-2026 | Second Semester</span></div>
+            </div>
+        </div>
+    </footer>
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        Back to Top
+    </button>
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

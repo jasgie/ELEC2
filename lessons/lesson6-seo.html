@@ -1,0 +1,253 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson VI: Search Engine Optimization - ELEC 2 Web Design</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><span class="logo-icon">◈</span></div>
+                <div class="system-title"><h1>ELEC 2 Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Course</a></li>
+                    <li><a href="../syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson VI</span>
+                    <h2>Search Engine Optimization (SEO)</h2>
+                    <p>Learn the fundamentals of SEO including keywords, backlinks, meta tags, on-page and off-page optimization, and strategies to improve website visibility.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);" onmouseover="this.style.background='#2c5282'; this.style.borderColor='#2c5282'" onmouseout="this.style.background='#1a365d'; this.style.borderColor='#1a365d'">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+    <main class="lesson-content">
+        <div class="container">
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="lesson5-social-media.html">&larr; Previous: Social Media</a></div>
+                <div class="nav-group"><a href="lesson7-ux-design.html">Next: UX Design &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <div class="lesson-image-container">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/SEO_for_dummies.jpg/500px-SEO_for_dummies.jpg" alt="SEO concept illustration" loading="lazy" style="max-height:300px;" onerror="this.style.display='none'">
+                    <p class="image-caption">Figure 6.1: Search Engine Optimization (SEO) &mdash; improving website visibility in search results (Wikimedia Commons)</p>
+                </div>
+
+                <p>Search Engine Optimization (SEO) is the practice of optimizing a website to rank higher in search engine results pages (SERPs). Effective SEO increases organic traffic, enhances visibility, and drives business growth. As a web designer, understanding SEO principles is crucial for creating websites that both users and search engines can easily navigate and understand.</p>
+                <div class="info-box">
+                    <strong>Why SEO Matters:</strong> Over 90% of online experiences begin with a search engine. If your website doesn't appear on the first page of results, you're missing out on the vast majority of potential visitors.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <ul class="outcomes-list">
+                    <li>Recognize the key components of SEO, such as keywords, backlinks, and meta tags, and their roles in improving website visibility.</li>
+                    <li>Explain effective SEO techniques, including on-page and off-page optimization, and how they contribute to better search engine rankings.</li>
+                    <li>Apply basic SEO analysis to a website, identifying strengths and areas for improvement in its search engine performance.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>1. Key Components of SEO</h3>
+                <p>SEO relies on several key components that work together to improve a website's search engine rankings:</p>
+
+                <h4>Keywords</h4>
+                <p><strong>Keywords</strong> are the words and phrases that users type into search engines when looking for information. Effective keyword optimization practices include:</p>
+                <ul>
+                    <li>Include target keywords within the first 100 words of your content.</li>
+                    <li>Maintain a keyword density of 1-2% throughout the content.</li>
+                    <li>Use keyword variations and related terms (LSI keywords) to avoid keyword stuffing.</li>
+                    <li>Place keywords in strategic locations: title tags, headings, meta descriptions, and image alt text.</li>
+                    <li>Research keyword search volume and competition before targeting specific terms.</li>
+                </ul>
+
+                <h4>Backlinks</h4>
+                <p><strong>Backlinks</strong> are links from other websites that point to your website. They serve as "votes of confidence" from other sites, signaling to search engines that your content is valuable and authoritative. Strategies for building quality backlinks include:</p>
+                <ul>
+                    <li>Create high-quality, shareable content that others naturally want to link to.</li>
+                    <li>Outreach to relevant websites and blogs for link placement opportunities.</li>
+                    <li>Share content on social media to increase visibility and linking potential.</li>
+                    <li>Guest posting on authoritative websites in your industry.</li>
+                    <li>Create infographics, research studies, and other linkable assets.</li>
+                </ul>
+
+                <h4>Meta Tags</h4>
+                <p><strong>Meta tags</strong> are HTML elements that provide information about a web page to search engines and visitors. Best practices include:</p>
+                <ul>
+                    <li><strong>Title tags:</strong> Keep between 50-60 characters. Include the primary keyword near the beginning.</li>
+                    <li><strong>Meta descriptions:</strong> Keep under 155 characters. Write compelling descriptions that encourage clicks.</li>
+                    <li>Include relevant keywords naturally in both title tags and meta descriptions.</li>
+                    <li>Each page should have unique title tags and meta descriptions.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>2. Types of SEO</h3>
+                <p>SEO can be categorized into four main types, each focusing on different aspects of optimization:</p>
+                <table class="syntax-table">
+                    <tr><th>Type</th><th>Focus</th><th>Key Elements</th></tr>
+                    <tr>
+                        <td>On-Page SEO</td>
+                        <td>Optimizing individual web pages</td>
+                        <td>Content quality, keyword placement, title tags, meta descriptions, header tags, image optimization, internal linking, URL structure</td>
+                    </tr>
+                    <tr>
+                        <td>Off-Page SEO</td>
+                        <td>Building authority from external sources</td>
+                        <td>Backlink building, social media engagement, brand mentions, guest posting, influencer outreach</td>
+                    </tr>
+                    <tr>
+                        <td>Technical SEO</td>
+                        <td>Improving website infrastructure</td>
+                        <td>Site speed, mobile-friendliness, crawlability, XML sitemaps, SSL certificates, structured data, canonical tags</td>
+                    </tr>
+                    <tr>
+                        <td>Content SEO</td>
+                        <td>Creating valuable content</td>
+                        <td>Blog posts, articles, guides, videos, infographics, content freshness, user intent matching</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>3. Benefits of SEO</h3>
+                <ul>
+                    <li><strong>Improved Rankings:</strong> Higher positions in search results lead to more visibility and organic traffic.</li>
+                    <li><strong>Enhanced User Experience:</strong> SEO best practices (fast loading, mobile-friendly, clear navigation) also improve the user experience.</li>
+                    <li><strong>Increased Click-Through Rates (CTR):</strong> Well-optimized title tags and meta descriptions attract more clicks from search results.</li>
+                    <li><strong>Building Authority:</strong> Consistent SEO efforts establish your website as an authoritative source in your industry.</li>
+                    <li><strong>Cost-Effective Marketing:</strong> Organic traffic from SEO doesn't require ongoing ad spending, making it a cost-effective long-term strategy.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>Knowledge Check</h3>
+                <div class="quiz-section">
+                    <div class="quiz-question">
+                        <p><strong>Question 1:</strong> What is the recommended length for a meta title tag?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q1" value="a"> 10-20 characters</label></li>
+                            <li><label><input type="radio" name="q1" value="b"> 50-60 characters</label></li>
+                            <li><label><input type="radio" name="q1" value="c"> 100-120 characters</label></li>
+                            <li><label><input type="radio" name="q1" value="d"> 200+ characters</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q1', 'b')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 2:</strong> Which type of SEO focuses on building authority from external sources?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q2" value="a"> On-Page SEO</label></li>
+                            <li><label><input type="radio" name="q2" value="b"> Technical SEO</label></li>
+                            <li><label><input type="radio" name="q2" value="c"> Off-Page SEO</label></li>
+                            <li><label><input type="radio" name="q2" value="d"> Content SEO</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q2', 'c')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 3:</strong> What are backlinks?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q3" value="a"> Internal links within a website</label></li>
+                            <li><label><input type="radio" name="q3" value="b"> Links from other websites pointing to your site</label></li>
+                            <li><label><input type="radio" name="q3" value="c"> Links in meta descriptions</label></li>
+                            <li><label><input type="radio" name="q3" value="d"> Browser bookmark links</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q3', 'b')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 4:</strong> What keyword density is recommended for content?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q4" value="a"> 5-10%</label></li>
+                            <li><label><input type="radio" name="q4" value="b"> 10-15%</label></li>
+                            <li><label><input type="radio" name="q4" value="c"> 1-2%</label></li>
+                            <li><label><input type="radio" name="q4" value="d"> 0.1%</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q4', 'c')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 5:</strong> Which of these is a technical SEO element?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q5" value="a"> Blog posts</label></li>
+                            <li><label><input type="radio" name="q5" value="b"> Social media engagement</label></li>
+                            <li><label><input type="radio" name="q5" value="c"> XML sitemaps</label></li>
+                            <li><label><input type="radio" name="q5" value="d"> Guest posting</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q5', 'c')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Summary</h3>
+                <ul class="summary-list">
+                    <li><strong>Keywords</strong> should be placed in the first 100 words, maintained at 1-2% density, and used with variations.</li>
+                    <li><strong>Backlinks</strong> serve as votes of confidence; build them through quality content, outreach, and social sharing.</li>
+                    <li><strong>Meta tags</strong> (titles 50-60 chars, descriptions under 155 chars) help search engines and users understand page content.</li>
+                    <li>Four types of SEO: <strong>On-Page</strong>, <strong>Off-Page</strong>, <strong>Technical</strong>, and <strong>Content</strong>.</li>
+                    <li>SEO benefits include improved rankings, enhanced UX, increased CTR, and building domain authority.</li>
+                </ul>
+            </div>
+            <nav class="lesson-nav">
+                <a href="lesson5-social-media.html">&larr; Previous: Social Media</a>
+                <a href="lesson7-ux-design.html">Next: UX Design &rarr;</a>
+            </nav>
+        </div>
+    </main>
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo"><span class="logo-icon">◈</span><span>ELEC 2 Learning Platform</span></div>
+                    <p>An interactive learning platform for Web Design, designed to support BSIT and ACT students in developing strong web design foundations.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column"><h4>Course</h4><ul><li><a href="../syllabus.html">Web Design Syllabus</a></li></ul></div>
+                    <div class="footer-column"><h4>Resources</h4><ul><li><a href="#">Lecture Notes</a></li><li><a href="#">Web Design Standards</a></li><li><a href="#">Reference Materials</a></li></ul></div>
+                    <div class="footer-column"><h4>Contact Instructor</h4><ul><li><strong>Jastine M. Gatdula</strong></li><li>College Instructor</li><li><a href="mailto:jgatdula@hccci.edu.ph">jgatdula@hccci.edu.ph</a></li><li>Campus: Surallah</li><li>Consultation: Friday 7AM-2:30PM</li></ul></div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div>
+                <div class="footer-meta"><span>Academic Year 2025-2026 | Second Semester</span></div>
+            </div>
+        </div>
+    </footer>
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        Back to Top
+    </button>
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

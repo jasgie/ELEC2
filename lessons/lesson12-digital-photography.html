@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson XII: Digital Photography - ELEC 2 Web Design</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><span class="logo-icon">◈</span></div>
+                <div class="system-title"><h1>ELEC 2 Learning Platform</h1><span class="subtitle">HCCCI - College of Computer Studies</span></div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false"><span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span></button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Course</a></li>
+                    <li><a href="../syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson XII</span>
+                    <h2>Digital Photography for Web Design</h2>
+                    <p>Learn essential photography concepts including aperture, shutter speed, ISO, depth of field, and explore various photography genres relevant to web design.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);" onmouseover="this.style.background='#2c5282'; this.style.borderColor='#2c5282'" onmouseout="this.style.background='#1a365d'; this.style.borderColor='#1a365d'">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+    <main class="lesson-content">
+        <div class="container">
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="lesson11-cloud-computing.html">&larr; Previous: Cloud Computing</a></div>
+                <div class="nav-group"><a href="lesson13-multimedia.html">Next: Multimedia &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>Digital photography is a fundamental skill for web designers, as high-quality images are essential for creating visually appealing and engaging websites. This lesson covers the technical fundamentals of photography including aperture, shutter speed, and ISO, as well as various photography genres that web designers frequently work with.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <ul class="outcomes-list">
+                    <li>Identify the key concepts of digital photography, including aperture, shutter speed, ISO, and image composition.</li>
+                    <li>Explain how photography principles contribute to creating high-quality images for web design.</li>
+                    <li>Apply basic digital photography techniques to capture and edit images suitable for web use.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>1. The Exposure Triangle</h3>
+                <div class="lesson-image-container">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Exposure_triangle_-_aperture%2C_shutter_speed_and_ISO.svg/400px-Exposure_triangle_-_aperture%2C_shutter_speed_and_ISO.svg.png" alt="Exposure Triangle: Aperture, Shutter Speed, and ISO" loading="lazy">
+                    <p class="image-caption">Figure 12.2: The Exposure Triangle &mdash; Aperture, Shutter Speed, and ISO work together to control light (Wikimedia Commons)</p>
+                </div>
+                <p>The three fundamental elements of photography &mdash; <strong>aperture</strong>, <strong>shutter speed</strong>, and <strong>ISO</strong> &mdash; form the "exposure triangle." Together, they control how much light reaches the camera sensor and determine the overall look of the image.</p>
+                <div class="info-box">
+                    <strong>Key Principle:</strong> Changing one element of the exposure triangle requires adjusting the others to maintain proper exposure. For example, widening the aperture lets in more light, so you may need a faster shutter speed or lower ISO to compensate.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>2. Aperture</h3>
+                <div class="lesson-image-container">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Aperture_diagram.svg/500px-Aperture_diagram.svg.png" alt="Aperture diagram showing f-stop numbers" loading="lazy">
+                    <p class="image-caption">Figure 12.1: Aperture Diagram &mdash; decreasing aperture sizes (increasing f-numbers); each aperture has half the light of the previous one (CC BY-SA 3.0, Wikimedia Commons)</p>
+                </div>
+                <p><strong>Aperture</strong> is the opening in the lens through which light passes to reach the camera sensor. It controls two key aspects of an image:</p>
+                <ul>
+                    <li><strong>Light Control:</strong> A wider aperture (lower f-number) lets in more light, while a narrower aperture (higher f-number) lets in less light.</li>
+                    <li><strong>Depth of Field:</strong> Aperture directly controls the depth of field &mdash; the range of distance in the image that appears sharp.</li>
+                </ul>
+
+                <h4>F-Numbers (f-stops)</h4>
+                <p>Aperture is measured in f-numbers. Common f-stops include:</p>
+                <table class="syntax-table">
+                    <tr><th>F-Number</th><th>Aperture Size</th><th>Light</th><th>Depth of Field</th><th>Best For</th></tr>
+                    <tr><td>f/1.4 - f/2.8</td><td>Very Wide</td><td>Most light</td><td>Very Shallow (blurred background)</td><td>Portraits, low light, bokeh effect</td></tr>
+                    <tr><td>f/4 - f/5.6</td><td>Moderate</td><td>Moderate light</td><td>Moderate</td><td>General photography, events</td></tr>
+                    <tr><td>f/8 - f/11</td><td>Moderate-Narrow</td><td>Less light</td><td>Deep (most of scene sharp)</td><td>Landscapes, group photos</td></tr>
+                    <tr><td>f/16 - f/22</td><td>Very Narrow</td><td>Least light</td><td>Very Deep (everything sharp)</td><td>Architecture, landscapes with foreground</td></tr>
+                </table>
+
+                <h4>Depth of Field</h4>
+                <p><strong>Depth of field (DoF)</strong> is the range of distance within a photo that appears acceptably sharp. It is primarily controlled by aperture:</p>
+                <ul>
+                    <li><strong>Shallow Depth of Field</strong> (wide aperture, e.g., f/1.8): Only the subject is in focus, with the background beautifully blurred. Ideal for portraits and product photography.</li>
+                    <li><strong>Deep Depth of Field</strong> (narrow aperture, e.g., f/16): Everything from foreground to background appears sharp. Ideal for landscape and architectural photography.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>3. Shutter Speed</h3>
+                <p><strong>Shutter speed</strong> is the length of time the camera's shutter is open, exposing the sensor to light. It is measured in seconds or fractions of a second:</p>
+                <ul>
+                    <li><strong>Fast Shutter Speed</strong> (e.g., 1/1000s, 1/2000s): Freezes motion. Used for sports, action, and wildlife photography.</li>
+                    <li><strong>Slow Shutter Speed</strong> (e.g., 1/30s, 1s, 30s): Creates motion blur. Used for creative effects like light trails, waterfalls, and night photography.</li>
+                </ul>
+                <div class="warning-box">
+                    <strong>Camera Shake:</strong> When using slower shutter speeds (below 1/60s), use a tripod to prevent camera shake and blurry images. The general rule is to keep shutter speed at least 1/(focal length) seconds for handheld shots.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>4. ISO Sensitivity</h3>
+                <p><strong>ISO</strong> determines the camera sensor's sensitivity to light:</p>
+                <table class="syntax-table">
+                    <tr><th>ISO Range</th><th>Sensitivity</th><th>Noise Level</th><th>Best For</th></tr>
+                    <tr><td>ISO 100-200</td><td>Low</td><td>Very low noise (cleanest images)</td><td>Bright daylight, studio lighting</td></tr>
+                    <tr><td>ISO 400-800</td><td>Medium</td><td>Moderate noise</td><td>Overcast days, indoor events</td></tr>
+                    <tr><td>ISO 1600-3200</td><td>High</td><td>Noticeable noise/grain</td><td>Low light, indoor without flash</td></tr>
+                    <tr><td>ISO 6400+</td><td>Very High</td><td>Significant noise</td><td>Very low light, last resort</td></tr>
+                </table>
+                <p><strong>Digital noise</strong> (grain) increases with higher ISO settings. Always use the lowest ISO possible that still allows proper exposure with your chosen aperture and shutter speed.</p>
+            </div>
+
+            <div class="section-card">
+                <h3>5. DSLR Camera Structure</h3>
+                <p>Understanding the basic components of a DSLR camera helps photographers make better use of their equipment:</p>
+                <ul>
+                    <li><strong>Lens:</strong> Focuses light onto the sensor. Different lenses (wide-angle, telephoto, macro) serve different purposes.</li>
+                    <li><strong>Mirror:</strong> Reflects the light from the lens up to the viewfinder. Flips up when the shutter is pressed to allow light to reach the sensor.</li>
+                    <li><strong>Viewfinder:</strong> Shows the photographer exactly what the lens sees through the optical system.</li>
+                    <li><strong>Sensor:</strong> The digital equivalent of film. Captures light and converts it to a digital image. Common sizes: APS-C and Full Frame.</li>
+                    <li><strong>Shutter:</strong> Mechanical curtain that controls the duration of light exposure to the sensor.</li>
+                    <li><strong>Image Processor:</strong> Converts the sensor data into a viewable image file (JPEG, RAW).</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>6. Photography Genres</h3>
+                <p>Different genres of photography serve different purposes in web design:</p>
+                <table class="syntax-table">
+                    <tr><th>Genre</th><th>Description</th><th>Web Design Application</th></tr>
+                    <tr><td>Wedding Photography</td><td>Capturing ceremonies, receptions, and candid moments of the wedding day.</td><td>Photography studio websites, event planning sites</td></tr>
+                    <tr><td>Event Photography</td><td>Documenting corporate events, conferences, parties, and public gatherings.</td><td>Event company websites, corporate galleries</td></tr>
+                    <tr><td>Portrait Photography</td><td>Focusing on individual or group subjects, capturing personality and expressions.</td><td>Team pages, about sections, professional profiles</td></tr>
+                    <tr><td>Product Photography</td><td>Capturing products for advertising and e-commerce with clean backgrounds and lighting.</td><td>E-commerce sites, product catalogs, marketing pages</td></tr>
+                    <tr><td>Fine Art Photography</td><td>Creative, artistic images meant to express the photographer's vision and emotion.</td><td>Gallery websites, art portfolios</td></tr>
+                    <tr><td>Fashion Photography</td><td>Showcasing clothing and fashion trends, often in studio or editorial settings.</td><td>Fashion brand sites, lookbooks, online stores</td></tr>
+                    <tr><td>Architectural Photography</td><td>Documenting buildings, interiors, and structural designs with emphasis on lines and symmetry.</td><td>Real estate sites, architecture firm portfolios</td></tr>
+                    <tr><td>Travel Photography</td><td>Capturing landscapes, cultures, and experiences from around the world.</td><td>Travel blogs, tourism websites, destination guides</td></tr>
+                    <tr><td>Advertising Photography</td><td>Commissioned commercial photography used to promote products or brand messaging.</td><td>Landing pages, banner ads, marketing campaigns</td></tr>
+                    <tr><td>Photojournalism</td><td>Documentary photography telling news stories through compelling images.</td><td>News websites, editorial content, blog posts</td></tr>
+                    <tr><td>Pet Photography</td><td>Capturing animals in natural or studio settings, showing personality and character.</td><td>Pet service websites, veterinary sites</td></tr>
+                    <tr><td>Sports Photography</td><td>Capturing fast action moments in athletic events, requiring fast shutter speeds.</td><td>Sports news sites, team websites, fitness brands</td></tr>
+                    <tr><td>Aerial Photography</td><td>Capturing images from elevated positions using drones or aircraft.</td><td>Real estate, tourism, mapping, environmental sites</td></tr>
+                    <tr><td>Scientific Photography</td><td>Documenting scientific subjects like microscopy, astronomy, and natural phenomena.</td><td>Educational websites, research institutions</td></tr>
+                    <tr><td>Stock Photography</td><td>Generic, licensable images used for commercial purposes across various platforms.</td><td>Blog posts, marketing materials, website backgrounds</td></tr>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>Knowledge Check</h3>
+                <div class="quiz-section">
+                    <div class="quiz-question">
+                        <p><strong>Question 1:</strong> What does a wider aperture (lower f-number) create?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q1" value="a"> Deep depth of field</label></li>
+                            <li><label><input type="radio" name="q1" value="b"> Shallow depth of field with blurred background</label></li>
+                            <li><label><input type="radio" name="q1" value="c"> Slow shutter speed</label></li>
+                            <li><label><input type="radio" name="q1" value="d"> High ISO</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q1', 'b')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 2:</strong> Which ISO setting produces the cleanest images?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q2" value="a"> ISO 100-200</label></li>
+                            <li><label><input type="radio" name="q2" value="b"> ISO 800</label></li>
+                            <li><label><input type="radio" name="q2" value="c"> ISO 3200</label></li>
+                            <li><label><input type="radio" name="q2" value="d"> ISO 6400</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q2', 'a')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 3:</strong> What shutter speed is best for freezing action?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q3" value="a"> 1/30s</label></li>
+                            <li><label><input type="radio" name="q3" value="b"> 1s</label></li>
+                            <li><label><input type="radio" name="q3" value="c"> 1/1000s</label></li>
+                            <li><label><input type="radio" name="q3" value="d"> 30s</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q3', 'c')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 4:</strong> What happens as ISO increases?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q4" value="a"> Images get darker</label></li>
+                            <li><label><input type="radio" name="q4" value="b"> Depth of field increases</label></li>
+                            <li><label><input type="radio" name="q4" value="c"> Digital noise/grain increases</label></li>
+                            <li><label><input type="radio" name="q4" value="d"> Shutter speed slows down</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q4', 'c')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 5:</strong> Which photography genre typically uses shallow depth of field?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q5" value="a"> Landscape</label></li>
+                            <li><label><input type="radio" name="q5" value="b"> Architecture</label></li>
+                            <li><label><input type="radio" name="q5" value="c"> Portrait</label></li>
+                            <li><label><input type="radio" name="q5" value="d"> Aerial</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q5', 'c')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Summary</h3>
+                <ul class="summary-list">
+                    <li>The <strong>exposure triangle</strong> consists of aperture, shutter speed, and ISO, which together control the image's exposure and aesthetic quality.</li>
+                    <li><strong>Aperture</strong> controls light and depth of field; lower f-numbers = wider opening = shallower depth of field.</li>
+                    <li><strong>Shutter speed</strong> controls motion; fast speeds freeze action, slow speeds create motion blur.</li>
+                    <li><strong>ISO</strong> controls sensor sensitivity; keep as low as possible to minimize digital noise.</li>
+                    <li>There are <strong>15+ photography genres</strong>, each with specific techniques and web design applications.</li>
+                </ul>
+            </div>
+            <nav class="lesson-nav">
+                <a href="lesson11-cloud-computing.html">&larr; Previous: Cloud Computing</a>
+                <a href="lesson13-multimedia.html">Next: Multimedia &rarr;</a>
+            </nav>
+        </div>
+    </main>
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo"><span class="logo-icon">◈</span><span>ELEC 2 Learning Platform</span></div>
+                    <p>An interactive learning platform for Web Design, designed to support BSIT and ACT students in developing strong web design foundations.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column"><h4>Course</h4><ul><li><a href="../syllabus.html">Web Design Syllabus</a></li></ul></div>
+                    <div class="footer-column"><h4>Resources</h4><ul><li><a href="#">Lecture Notes</a></li><li><a href="#">Web Design Standards</a></li><li><a href="#">Reference Materials</a></li></ul></div>
+                    <div class="footer-column"><h4>Contact Instructor</h4><ul><li><strong>Jastine M. Gatdula</strong></li><li>College Instructor</li><li><a href="mailto:jgatdula@hccci.edu.ph">jgatdula@hccci.edu.ph</a></li><li>Campus: Surallah</li><li>Consultation: Friday 7AM-2:30PM</li></ul></div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div>
+                <div class="footer-meta"><span>Academic Year 2025-2026 | Second Semester</span></div>
+            </div>
+        </div>
+    </footer>
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        Back to Top
+    </button>
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

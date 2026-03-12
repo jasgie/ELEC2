@@ -1,0 +1,313 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson IV: E-Commerce - ELEC 2 Web Design</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+    
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo"><span class="logo-icon">◈</span></div>
+                <div class="system-title">
+                    <h1>ELEC 2 Learning Platform</h1>
+                    <span class="subtitle">HCCCI - College of Computer Studies</span>
+                </div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+                    <span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Course</a></li>
+                    <li><a href="../syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson IV</span>
+                    <h2>E-Commerce</h2>
+                    <p>Explore the world of electronic commerce including business models, payment gateways, shopping cart systems, digital marketing, and emerging trends in online business.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);" onmouseover="this.style.background='#2c5282'; this.style.borderColor='#2c5282'" onmouseout="this.style.background='#1a365d'; this.style.borderColor='#1a365d'">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+    <main class="lesson-content">
+        <div class="container">
+            <div class="lesson-top-nav">
+                <div class="nav-group"><a href="lesson3-internet-security.html">&larr; Previous: Internet Security</a></div>
+                <div class="nav-group"><a href="lesson5-social-media.html">Next: Social Media &rarr;</a></div>
+            </div>
+
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <div class="lesson-image-container">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Online_shopping_-_Pair_of_Shoes.jpg/500px-Online_shopping_-_Pair_of_Shoes.jpg" alt="Online Shopping illustration" loading="lazy">
+                    <p class="image-caption">Figure 4.1: E-Commerce &mdash; online shopping has transformed consumer purchasing (CC BY-SA 4.0, Wikimedia Commons)</p>
+                </div>
+
+                <p>E-commerce (electronic commerce) refers to the buying and selling of goods and services over the Internet. It encompasses a wide range of online business activities, from retail shopping to digital payments and online auctions. Understanding e-commerce is crucial for web designers as it forms the backbone of many modern websites.</p>
+                <div class="info-box">
+                    <strong>Market Impact:</strong> E-commerce has revolutionized how businesses operate and how consumers shop. With mobile commerce growing rapidly, understanding these systems is essential for any web design professional.
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <p>At the end of this lesson, the student should be able to:</p>
+                <ul class="outcomes-list">
+                    <li>List various types of e-commerce models, such as B2B, B2C, C2C, and C2B, and explain their characteristics.</li>
+                    <li>Discuss how payment gateways function and their significance in facilitating secure online transactions.</li>
+                    <li>Identify emerging e-commerce trends and evaluate how they may impact the future of online business.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>1. E-Commerce Business Models</h3>
+                <p>E-commerce transactions can be categorized into several models based on the parties involved:</p>
+                <table class="syntax-table">
+                    <tr><th>Model</th><th>Full Name</th><th>Description</th><th>Examples</th></tr>
+                    <tr>
+                        <td>B2B</td>
+                        <td>Business-to-Business</td>
+                        <td>Transactions between businesses. Often involves bulk purchases, supply chain management, and wholesale trading. Usually involves larger transaction volumes and longer sales cycles.</td>
+                        <td>Alibaba, ThomasNet, SAP Ariba</td>
+                    </tr>
+                    <tr>
+                        <td>B2C</td>
+                        <td>Business-to-Consumer</td>
+                        <td>Businesses sell directly to consumers. The most common and recognizable form of e-commerce. Focus is on user experience, marketing, and customer service.</td>
+                        <td>Amazon, Lazada, Shopee</td>
+                    </tr>
+                    <tr>
+                        <td>C2C</td>
+                        <td>Consumer-to-Consumer</td>
+                        <td>Transactions between individual consumers, usually facilitated by a third-party platform. Includes online auctions, classified ads, and peer-to-peer marketplaces.</td>
+                        <td>eBay, Facebook Marketplace, Carousell</td>
+                    </tr>
+                    <tr>
+                        <td>C2B</td>
+                        <td>Consumer-to-Business</td>
+                        <td>Consumers offer products or services to businesses. Includes freelancing, consulting, and user-generated content that businesses purchase.</td>
+                        <td>Upwork, Fiverr, Shutterstock</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>2. Payment Gateways</h3>
+                <p>A <strong>payment gateway</strong> is a technology that captures and transfers payment data from the customer to the acquirer and then transfers the payment acceptance or decline back to the customer. Payment gateways are essential for secure online transactions.</p>
+                
+                <h4>Popular Payment Gateways</h4>
+                <table class="syntax-table">
+                    <tr><th>Gateway</th><th>Description</th></tr>
+                    <tr>
+                        <td>PayPal</td>
+                        <td>One of the most widely used digital payment platforms globally. Supports multiple currencies and provides buyer/seller protection. Allows payments via email address without sharing financial details.</td>
+                    </tr>
+                    <tr>
+                        <td>GCash</td>
+                        <td>A mobile wallet service widely used in the Philippines. Allows users to pay bills, send money, and make purchases using their mobile phones. Integrated with many local businesses and online platforms.</td>
+                    </tr>
+                    <tr>
+                        <td>Maya (formerly PayMaya)</td>
+                        <td>A digital payment platform popular in the Philippines. Offers a virtual card for online shopping, bill payments, and money transfers. Supports QR code payments and contactless transactions.</td>
+                    </tr>
+                </table>
+
+                <h4>How Payment Gateways Work</h4>
+                <ol>
+                    <li>Customer places an order and enters payment information.</li>
+                    <li>Payment gateway encrypts the data and sends it to the payment processor.</li>
+                    <li>Payment processor communicates with the customer's bank for authorization.</li>
+                    <li>Bank approves or declines the transaction.</li>
+                    <li>Payment gateway relays the response to the merchant and customer.</li>
+                </ol>
+            </div>
+
+            <div class="section-card">
+                <h3>3. Shopping Cart Systems</h3>
+                <p>A <strong>shopping cart system</strong> is software that facilitates the online purchasing process by allowing customers to select products, review their selections, and complete purchases. Key shopping cart platforms include:</p>
+                <table class="syntax-table">
+                    <tr><th>Platform</th><th>Description</th></tr>
+                    <tr>
+                        <td>Shopify</td>
+                        <td>A leading e-commerce platform that allows businesses to create online stores with extensive customization options, payment processing, and inventory management. Suitable for businesses of all sizes.</td>
+                    </tr>
+                    <tr>
+                        <td>WooCommerce</td>
+                        <td>An open-source e-commerce plugin for WordPress. Offers flexibility and extensive plugin ecosystem. Ideal for businesses already using WordPress for their website.</td>
+                    </tr>
+                    <tr>
+                        <td>BigCommerce</td>
+                        <td>A comprehensive e-commerce platform with built-in features for SEO, multi-channel selling, and robust analytics. Designed for growing and enterprise-level businesses.</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>4. Digital Marketing Tools</h3>
+                <p>E-commerce businesses rely on digital marketing to attract and retain customers. Key strategies include:</p>
+                <ul>
+                    <li><strong>Search Engine Optimization (SEO):</strong> Optimizing product pages and content to rank higher in search engine results.</li>
+                    <li><strong>Social Media Marketing:</strong> Promoting products through social media platforms to reach target audiences.</li>
+                    <li><strong>Email Marketing:</strong> Sending targeted emails to subscribers with promotions, product updates, and personalized recommendations.</li>
+                    <li><strong>Pay-Per-Click (PPC) Advertising:</strong> Placing paid ads on search engines and social media to drive traffic to online stores.</li>
+                    <li><strong>Content Marketing:</strong> Creating valuable content (blogs, videos, guides) to attract and engage potential customers.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h3>5. E-Commerce Trends</h3>
+                <p>The e-commerce landscape is constantly evolving. Key trends shaping the future include:</p>
+                <table class="syntax-table">
+                    <tr><th>Trend</th><th>Description</th></tr>
+                    <tr>
+                        <td>Mobile Commerce</td>
+                        <td>Shopping through smartphones and tablets is growing rapidly. Mobile commerce is projected to account for an increasing share of all e-commerce sales. Responsive design and mobile-optimized checkout are essential.</td>
+                    </tr>
+                    <tr>
+                        <td>AR/VR Shopping</td>
+                        <td>Augmented Reality (AR) and Virtual Reality (VR) technologies allow customers to visualize products in their environment before purchasing, enhancing the online shopping experience.</td>
+                    </tr>
+                    <tr>
+                        <td>Social Commerce</td>
+                        <td>Buying products directly through social media platforms like Instagram Shopping, Facebook Shops, and TikTok Shop. Blurs the line between social media and e-commerce.</td>
+                    </tr>
+                    <tr>
+                        <td>Voice Commerce</td>
+                        <td>Using voice assistants (Alexa, Google Assistant, Siri) to search for and purchase products. Requires optimization for voice search queries.</td>
+                    </tr>
+                    <tr>
+                        <td>AI Personalization</td>
+                        <td>Artificial intelligence powers personalized product recommendations, dynamic pricing, chatbots for customer service, and predictive analytics for inventory management.</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="section-card">
+                <h3>Knowledge Check</h3>
+                <div class="quiz-section">
+                    <div class="quiz-question">
+                        <p><strong>Question 1:</strong> Which e-commerce model involves transactions between two businesses?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q1" value="a"> B2C</label></li>
+                            <li><label><input type="radio" name="q1" value="b"> C2C</label></li>
+                            <li><label><input type="radio" name="q1" value="c"> B2B</label></li>
+                            <li><label><input type="radio" name="q1" value="d"> C2B</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q1', 'c')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 2:</strong> Which of the following is a mobile wallet service widely used in the Philippines?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q2" value="a"> PayPal</label></li>
+                            <li><label><input type="radio" name="q2" value="b"> Stripe</label></li>
+                            <li><label><input type="radio" name="q2" value="c"> GCash</label></li>
+                            <li><label><input type="radio" name="q2" value="d"> Square</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q2', 'c')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 3:</strong> What is a shopping cart system?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q3" value="a"> A physical cart in a store</label></li>
+                            <li><label><input type="radio" name="q3" value="b"> Software that facilitates online purchasing</label></li>
+                            <li><label><input type="radio" name="q3" value="c"> A type of payment gateway</label></li>
+                            <li><label><input type="radio" name="q3" value="d"> A digital marketing tool</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q3', 'b')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 4:</strong> Which e-commerce trend uses AI to provide personalized product recommendations?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q4" value="a"> Voice Commerce</label></li>
+                            <li><label><input type="radio" name="q4" value="b"> Social Commerce</label></li>
+                            <li><label><input type="radio" name="q4" value="c"> AR/VR Shopping</label></li>
+                            <li><label><input type="radio" name="q4" value="d"> AI Personalization</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q4', 'd')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>Question 5:</strong> In which model do consumers offer products or services to businesses?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q5" value="a"> B2B</label></li>
+                            <li><label><input type="radio" name="q5" value="b"> B2C</label></li>
+                            <li><label><input type="radio" name="q5" value="c"> C2C</label></li>
+                            <li><label><input type="radio" name="q5" value="d"> C2B</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q5', 'd')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Summary</h3>
+                <ul class="summary-list">
+                    <li>E-commerce models include <strong>B2B</strong>, <strong>B2C</strong>, <strong>C2C</strong>, and <strong>C2B</strong>, each serving different transaction types.</li>
+                    <li><strong>Payment gateways</strong> (PayPal, GCash, Maya) enable secure online transactions by encrypting and processing payment data.</li>
+                    <li><strong>Shopping cart systems</strong> (Shopify, WooCommerce, BigCommerce) facilitate the online purchasing process.</li>
+                    <li><strong>Digital marketing</strong> strategies include SEO, social media marketing, email marketing, and PPC advertising.</li>
+                    <li>Key <strong>trends</strong> include mobile commerce, AR/VR shopping, social commerce, voice commerce, and AI personalization.</li>
+                </ul>
+            </div>
+            <nav class="lesson-nav">
+                <a href="lesson3-internet-security.html">&larr; Previous: Internet Security</a>
+                <a href="lesson5-social-media.html">Next: Social Media &rarr;</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo"><span class="logo-icon">◈</span><span>ELEC 2 Learning Platform</span></div>
+                    <p>An interactive learning platform for Web Design, designed to support BSIT and ACT students in developing strong web design foundations.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column"><h4>Course</h4><ul><li><a href="../syllabus.html">Web Design Syllabus</a></li></ul></div>
+                    <div class="footer-column"><h4>Resources</h4><ul><li><a href="#">Lecture Notes</a></li><li><a href="#">Web Design Standards</a></li><li><a href="#">Reference Materials</a></li></ul></div>
+                    <div class="footer-column"><h4>Contact Instructor</h4><ul><li><strong>Jastine M. Gatdula</strong></li><li>College Instructor</li><li><a href="mailto:jgatdula@hccci.edu.ph">jgatdula@hccci.edu.ph</a></li><li>Campus: Surallah</li><li>Consultation: Friday 7AM-2:30PM</li></ul></div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-legal"><p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p></div>
+                <div class="footer-meta"><span>Academic Year 2025-2026 | Second Semester</span></div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        Back to Top
+    </button>
+
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>

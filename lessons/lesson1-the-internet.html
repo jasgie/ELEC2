@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson I: The Internet - ELEC 2 Web Design</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../lessons.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress"></div></div>
+    
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="university-logo">
+                    <span class="logo-icon">◈</span>
+                </div>
+                <div class="system-title">
+                    <h1>ELEC 2 Learning Platform</h1>
+                    <span class="subtitle">HCCCI - College of Computer Studies</span>
+                </div>
+            </div>
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+                    <span class="menu-bar"></span>
+                    <span class="menu-bar"></span>
+                    <span class="menu-bar"></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#courses">Course</a></li>
+                    <li><a href="../syllabus.html" class="active">Lessons</a></li>
+                    <li><a href="../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="lesson-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="flex: 1;">
+                    <span class="lesson-badge">Lesson I</span>
+                    <h2>The Internet</h2>
+                    <p>Understand the basic structure and functioning of the Internet, web browsers, search engines, protocols, and how data travels across the global network.</p>
+                </div>
+                <button onclick="downloadLessonAsPDF()" class="btn btn-primary" style="margin-top: 10px; background: #1a365d; border: 2px solid #1a365d; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);" onmouseover="this.style.background='#2c5282'; this.style.borderColor='#2c5282'" onmouseout="this.style.background='#1a365d'; this.style.borderColor='#1a365d'">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="12" y1="18" x2="12" y2="12"></line>
+                        <line x1="9" y1="15" x2="15" y2="15"></line>
+                    </svg>
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <main class="lesson-content">
+        <div class="container">
+
+            <div class="lesson-top-nav">
+                <div class="nav-group">
+                    <a href="../syllabus.html">&larr; Back to Syllabus</a>
+                </div>
+                <div class="nav-group">
+                    <a href="lesson2-data-communication.html">Next: Data Communication &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Overview -->
+            <div class="section-card">
+                <h3>Lesson Overview</h3>
+                <p>The <strong>Internet</strong> is the interconnection of computers on a global scale. It is the biggest network in the world today, connecting computers from all over the world. In this lesson, you will learn about how the Internet works, the key technologies that power it, and how to effectively navigate and utilize Internet resources.</p>
+                
+                <div class="info-box">
+                    <strong>Real-World Context:</strong> Every website you visit, every email you send, and every video you stream relies on the Internet infrastructure. Understanding how the Internet works is fundamental to becoming an effective web designer and digital professional.
+                </div>
+            </div>
+
+            <!-- Learning Outcomes -->
+            <div class="section-card">
+                <h3>Learning Outcomes</h3>
+                <p>At the end of this lesson, the student should be able to:</p>
+                <ul class="outcomes-list">
+                    <li>Demonstrate a clear understanding of the basic structure and functioning of the Internet.</li>
+                    <li>Discuss how to efficiently navigate and utilize Internet resources such as search engines, online databases, and web applications.</li>
+                    <li>Apply best practices for Internet safety and privacy, including recognizing and avoiding potential online threats.</li>
+                </ul>
+            </div>
+
+            <!-- Topic 1: What is the Internet? -->
+            <div class="section-card">
+                <h3>1. What is the Internet?</h3>
+                <div class="lesson-image-container">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/d/d2/Internet_map_1024.jpg" alt="Visualization of Internet routing paths" loading="lazy" style="max-height:400px;">
+                    <p class="image-caption">Figure 1.1: Visualization of Internet routing paths &mdash; The Opte Project (CC BY 2.5, Wikimedia Commons)</p>
+                </div>
+                <p>The <strong>Internet</strong> is the interconnection of computers on a global scale. It is the biggest network in the world today, connecting computers from all over the world. The Internet allows billions of devices to communicate with each other, share information, and access a vast array of services and resources.</p>
+                
+                <h4>Internet Service Provider (ISP)</h4>
+                <p>An <strong>Internet Service Provider (ISP)</strong> provides internet connection. ISPs are the gateway through which users access the Internet. They maintain the infrastructure needed to connect individual users to the global network.</p>
+                <p>Examples of ISPs include:</p>
+                <ul>
+                    <li>PLDT DSL</li>
+                    <li>Globe</li>
+                    <li>Smartbro</li>
+                    <li>Converge</li>
+                </ul>
+
+                <h4>World Wide Web (WWW)</h4>
+                <div class="lesson-image-container">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Client-server-model.svg/500px-Client-server-model.svg.png" alt="Client-Server Model diagram" loading="lazy">
+                    <p class="image-caption">Figure 1.2: Client-Server Model &mdash; how browsers communicate with web servers (Wikimedia Commons, LGPL)</p>
+                </div>
+                <p>The <strong>World Wide Web (WWW)</strong> is the infrastructure or application to support email, and peer-to-peer networks for file sharing and telephony. The Web is a system of interlinked hypertext documents accessed via the Internet using web browsers.</p>
+
+                <h4>Websites and Web Pages</h4>
+                <p>A <strong>website</strong> is a collection of web pages connected with each other through hyperlinks.</p>
+                <p><strong>Web pages</strong> are simply text documents. These text documents are written in <strong>Hypertext Markup Language (HTML)</strong>. With HTML, web pages can display text, images and videos. Web pages can also play sound, and call on programs to run applications, games, animation, and so on.</p>
+            </div>
+
+            <!-- Topic 2: Web Browsers -->
+            <div class="section-card">
+                <h3>2. Web Browsers</h3>
+                <p><strong>Web browsers</strong> are applications or software that allow us to see websites. A web browser simply interprets the HTML document (e.g., the web page) and displays the content as specified in the HTML document.</p>
+                
+                <h4>Examples of Web Browsers</h4>
+                <p>There are many web browsers available, each with their own features and capabilities:</p>
+                <table class="syntax-table">
+                    <tr>
+                        <th>Browser</th>
+                        <th>Developer</th>
+                        <th>Key Feature</th>
+                    </tr>
+                    <tr>
+                        <td>Google Chrome</td>
+                        <td>Google</td>
+                        <td>Most popular, extensive extensions</td>
+                    </tr>
+                    <tr>
+                        <td>Mozilla Firefox</td>
+                        <td>Mozilla Foundation</td>
+                        <td>Privacy-focused, open source</td>
+                    </tr>
+                    <tr>
+                        <td>Microsoft Edge</td>
+                        <td>Microsoft</td>
+                        <td>Built into Windows, Chromium-based</td>
+                    </tr>
+                    <tr>
+                        <td>Safari</td>
+                        <td>Apple</td>
+                        <td>Default on macOS/iOS, energy efficient</td>
+                    </tr>
+                    <tr>
+                        <td>Opera</td>
+                        <td>Opera Software</td>
+                        <td>Built-in VPN, ad blocker</td>
+                    </tr>
+                    <tr>
+                        <td>Internet Explorer</td>
+                        <td>Microsoft (Legacy)</td>
+                        <td>Now discontinued, replaced by Edge</td>
+                    </tr>
+                </table>
+
+                <p>Other browsers include: Konqueror, Arora, Dillo, K-Meleon, Lynx, Kazekhase, Amaya, NetPositive, Planetweb, and Netscape Navigator (historical).</p>
+            </div>
+
+            <!-- Topic 3: Web Addresses and Domain Names -->
+            <div class="section-card">
+                <h3>3. Web Addresses and Domain Names</h3>
+                <p>Websites and the pages they contain each have a unique worldwide address. This address (or <strong>Uniform Resource Locator &mdash; URL</strong>, in Internet jargon) identifies the location of a resource on the Internet.</p>
+                <p>For example, the address for Microsoft is <code>www.microsoft.com</code>. For most sites, this is all you need to specify and it defaults to the main page (or home page) for the site. In some cases, you may also need or want to specify the path and file name such as <code>www.microsoft.com/office2016</code>.</p>
+
+                <h4>Domain Extensions (Top-Level Domains)</h4>
+                <p>Note the extension <code>.com</code> after "microsoft." There are six extensions that help to divide the computers on the Internet into understandable groups or <strong>domains</strong>:</p>
+                <table class="syntax-table">
+                    <tr>
+                        <th>Extension</th>
+                        <th>Purpose</th>
+                    </tr>
+                    <tr>
+                        <td>.com</td>
+                        <td>Commercial organizations</td>
+                    </tr>
+                    <tr>
+                        <td>.gov</td>
+                        <td>Government agencies</td>
+                    </tr>
+                    <tr>
+                        <td>.edu</td>
+                        <td>Educational institutions</td>
+                    </tr>
+                    <tr>
+                        <td>.org</td>
+                        <td>Non-profit organizations</td>
+                    </tr>
+                    <tr>
+                        <td>.net</td>
+                        <td>Network providers</td>
+                    </tr>
+                    <tr>
+                        <td>.mil</td>
+                        <td>Military</td>
+                    </tr>
+                </table>
+
+                <h4>Country-Specific Extensions</h4>
+                <p>There are also extensions for sites outside of the U.S., including:</p>
+                <table class="syntax-table">
+                    <tr>
+                        <th>Extension</th>
+                        <th>Country</th>
+                    </tr>
+                    <tr><td>.ph</td><td>Philippines</td></tr>
+                    <tr><td>.jp</td><td>Japan</td></tr>
+                    <tr><td>.uk</td><td>United Kingdom</td></tr>
+                    <tr><td>.fr</td><td>France</td></tr>
+                    <tr><td>.sg</td><td>Singapore</td></tr>
+                </table>
+            </div>
+
+            <!-- Topic 4: How to Search the Web -->
+            <div class="section-card">
+                <h3>4. How to Search the Web</h3>
+                <p>There are basically three major search services available for handling different tasks: <strong>Directories</strong>, <strong>Search Engines</strong>, and <strong>Meta Search Engines</strong>.</p>
+                
+                <h4>Directories</h4>
+                <p><strong>Directories</strong> are sites that, like a gigantic phone book, provide a listing of the sites on the web. Sites are typically categorized, and you can search by descriptive keywords. Directories do not include all the sites on the Web, but generally include all of the major sites and companies. Yahoo is a great example of a directory.</p>
+
+                <h4>Search Engines</h4>
+                <p><strong>Search engines</strong> read the entire text of all sites on the Web and create an index based on the occurrence of key words for each site. AltaVista and Infoseek are powerful search engines. Modern examples include Google, Bing, and DuckDuckGo.</p>
+
+                <h4>Meta Search Engines</h4>
+                <p><strong>Meta search engines</strong> submit your query to both directories and search engines simultaneously, giving you comprehensive results. Metacrawler is a popular meta search engine.</p>
+            </div>
+
+            <!-- Topic 5: Downloading Software -->
+            <div class="section-card">
+                <h3>5. Downloading Software and Web Multimedia</h3>
+                <p>In addition to serving Web pages to your browser, the Web also provides opportunities to easily download programs and files.</p>
+
+                <h4>Browser Extensions</h4>
+                <p>Both Netscape Navigator and Microsoft Internet Explorer browsers provide the ability to extend the functionality of your browser by downloading additional programs that work within the browser. Navigator calls such programs <strong>"Plug-Ins"</strong> and Microsoft calls them <strong>"ActiveX Controls."</strong></p>
+
+                <h4>File Compression</h4>
+                <p>Most files are compressed to make them smaller in size and faster to download. You will need to know how it was compressed and have the corresponding decompression program to view the file (most decompression programs are available as shareware).</p>
+                <p>Common compression formats include:</p>
+                <ul>
+                    <li><strong>.zip</strong> &mdash; WinZip and PKZIP (for PC)</li>
+                    <li><strong>.hqx</strong> &mdash; BinHex (for Mac)</li>
+                    <li><strong>.sit</strong> &mdash; Stuffit (for Mac)</li>
+                </ul>
+
+                <h4>Web Multimedia</h4>
+                <p>The Web is rapidly evolving from primarily text-based documents to multimedia experiences of sight, sound, and motion which rival CD-ROM titles. There are a number of new multimedia technologies and browser add-ins that can enhance your Web surfing:</p>
+                <table class="syntax-table">
+                    <tr>
+                        <th>Type</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td>Audio</td>
+                        <td>Hear live broadcasts, sample songs from your favorite bands, or even use the Web to have two-way "web phone" conversations.</td>
+                    </tr>
+                    <tr>
+                        <td>Video</td>
+                        <td>Participate in a live video-conference or see the latest movie clips using platforms like RealVideo.</td>
+                    </tr>
+                    <tr>
+                        <td>3D</td>
+                        <td>Manipulate three-dimensional objects and experience virtual reality on the Web using VRML.</td>
+                    </tr>
+                    <tr>
+                        <td>Animation</td>
+                        <td>Interact with engaging and entertaining sites using technologies like Macromedia Shockwave.</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Topic 6: Internet Protocols -->
+            <div class="section-card">
+                <h3>6. Internet Protocols</h3>
+                <p>Protocols are rules that govern how data is transmitted over the Internet. Understanding these protocols is essential for web design and Internet communication.</p>
+                
+                <table class="syntax-table">
+                    <tr>
+                        <th>Protocol</th>
+                        <th>Full Name</th>
+                        <th>Purpose</th>
+                    </tr>
+                    <tr>
+                        <td>HTTP</td>
+                        <td>Hypertext Transfer Protocol</td>
+                        <td>Transfers web pages from server to browser</td>
+                    </tr>
+                    <tr>
+                        <td>HTTPS</td>
+                        <td>HTTP Secure</td>
+                        <td>Encrypted version of HTTP for secure browsing</td>
+                    </tr>
+                    <tr>
+                        <td>FTP</td>
+                        <td>File Transfer Protocol</td>
+                        <td>Transfers files between computers</td>
+                    </tr>
+                    <tr>
+                        <td>SMTP</td>
+                        <td>Simple Mail Transfer Protocol</td>
+                        <td>Sends email messages</td>
+                    </tr>
+                    <tr>
+                        <td>TCP/IP</td>
+                        <td>Transmission Control Protocol/Internet Protocol</td>
+                        <td>Foundation protocol for Internet communication</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Topic 7: Electronic Mail -->
+            <div class="section-card">
+                <h3>7. Electronic Mail (Email)</h3>
+                <p>Often abbreviated as email, e.mail or e-mail, email is a method of exchanging digital messages. E-mail systems are based on a <strong>store-and-forward model</strong> in which e-mail computer server systems accept, forward, deliver, and store messages on behalf of users, who only need to connect to the e-mail infrastructure, typically an e-mail server, with a network-enabled device (e.g., a personal computer) for the duration of message submission or retrieval.</p>
+                <p>Originally, e-mail was always transmitted directly from one user's device to another's; nowadays this is rarely the case.</p>
+
+                <h4>Structure of an Email Message</h4>
+                <p>An electronic mail message consists of two components:</p>
+                <ul>
+                    <li><strong>Message Header</strong> &mdash; structured into fields such as summary, sender, receiver, and other information about the email. The header contains control information, including, minimally, an originator's email address and one or more recipient addresses. Usually additional information is added, such as a subject header field.</li>
+                    <li><strong>Message Body</strong> &mdash; the message itself as unstructured text; sometimes containing a signature block at the end. This is exactly the same as the body of a regular letter.</li>
+                </ul>
+                <p>The header is separated from the body by a blank line.</p>
+
+                <div class="info-box">
+                    <strong>MIME:</strong> Originally a text-only communications medium, email was extended to carry multimedia content attachments, which were standardized with RFC 2045 through RFC 2049, collectively called <strong>Multipurpose Internet Mail Extensions (MIME)</strong>.
+                </div>
+
+                <h4>Common Header Fields</h4>
+                <p>The message header should include at least the following fields:</p>
+                <table class="syntax-table">
+                    <tr>
+                        <th>Field</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td>From</td>
+                        <td>The e-mail address, and optionally the name of the author(s).</td>
+                    </tr>
+                    <tr>
+                        <td>To</td>
+                        <td>The e-mail address(es) and optionally name(s) of the message's recipient(s). Indicates primary recipients.</td>
+                    </tr>
+                    <tr>
+                        <td>Subject</td>
+                        <td>A brief summary of the topic of the message.</td>
+                    </tr>
+                    <tr>
+                        <td>Date</td>
+                        <td>The local time and date when the message was written.</td>
+                    </tr>
+                    <tr>
+                        <td>Message-ID</td>
+                        <td>An automatically generated field; used to prevent multiple delivery and for reference.</td>
+                    </tr>
+                    <tr>
+                        <td>Cc</td>
+                        <td>Carbon Copy; many e-mail clients will mark e-mail differently depending on whether you are in the To: or Cc: list.</td>
+                    </tr>
+                    <tr>
+                        <td>Bcc</td>
+                        <td>Blind Carbon Copy; addresses added to the SMTP delivery list but not listed in the message data, remaining invisible to other recipients.</td>
+                    </tr>
+                    <tr>
+                        <td>Content-Type</td>
+                        <td>Information about how the message is to be displayed, usually a MIME type.</td>
+                    </tr>
+                    <tr>
+                        <td>Reply-To</td>
+                        <td>Address that should be used to reply to the message.</td>
+                    </tr>
+                </table>
+
+                <div class="warning-box">
+                    <strong>Security Note:</strong> The "From:" field does not have to be the real sender of the e-mail message. It is very easy to fake the "From:" field and let a message seem to be from any mail address. It is possible to digitally sign e-mail, which is much harder to fake, but such signatures require extra programming and often external programs to verify.
+                </div>
+            </div>
+
+            <!-- Topic 8: Ping -->
+            <div class="section-card">
+                <h3>8. Ping</h3>
+                <p><strong>Ping</strong> is a computer network administration utility used to test the reachability of a host on an Internet Protocol (IP) network and to measure the round-trip time for messages sent from the originating host to a destination computer.</p>
+                <p>The name comes from active sonar terminology which sends a pulse of sound and listens for the echo to detect objects underwater.</p>
+                
+                <div class="info-box">
+                    <strong>Practical Use:</strong> Ping is commonly used to troubleshoot network connectivity issues. By "pinging" a server, you can determine whether your computer can communicate with it and how long the communication takes.
+                </div>
+            </div>
+
+            <!-- Knowledge Check Quiz -->
+            <div class="section-card">
+                <h3>Knowledge Check</h3>
+                <div class="quiz-section">
+                    <div class="quiz-question">
+                        <p><strong>Question 1:</strong> What does ISP stand for?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q1" value="a"> Internet Software Program</label></li>
+                            <li><label><input type="radio" name="q1" value="b"> Internet Service Provider</label></li>
+                            <li><label><input type="radio" name="q1" value="c"> Internal Server Protocol</label></li>
+                            <li><label><input type="radio" name="q1" value="d"> Internet Security Platform</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q1', 'b')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                    
+                    <div class="quiz-question">
+                        <p><strong>Question 2:</strong> What does HTML stand for?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q2" value="a"> Hyper Text Markup Language</label></li>
+                            <li><label><input type="radio" name="q2" value="b"> High Technology Modern Language</label></li>
+                            <li><label><input type="radio" name="q2" value="c"> Home Tool Markup Language</label></li>
+                            <li><label><input type="radio" name="q2" value="d"> Hyperlinks and Text Markup Language</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q2', 'a')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <p><strong>Question 3:</strong> Which domain extension is used for educational institutions?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q3" value="a"> .com</label></li>
+                            <li><label><input type="radio" name="q3" value="b"> .org</label></li>
+                            <li><label><input type="radio" name="q3" value="c"> .edu</label></li>
+                            <li><label><input type="radio" name="q3" value="d"> .net</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q3', 'c')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <p><strong>Question 4:</strong> What protocol provides encrypted and secure web browsing?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q4" value="a"> HTTP</label></li>
+                            <li><label><input type="radio" name="q4" value="b"> FTP</label></li>
+                            <li><label><input type="radio" name="q4" value="c"> SMTP</label></li>
+                            <li><label><input type="radio" name="q4" value="d"> HTTPS</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q4', 'd')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <p><strong>Question 5:</strong> What type of search service submits your query to both directories and search engines simultaneously?</p>
+                        <ul class="quiz-options">
+                            <li><label><input type="radio" name="q5" value="a"> Directory</label></li>
+                            <li><label><input type="radio" name="q5" value="b"> Search Engine</label></li>
+                            <li><label><input type="radio" name="q5" value="c"> Meta Search Engine</label></li>
+                            <li><label><input type="radio" name="q5" value="d"> Web Crawler</label></li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="checkAnswer('q5', 'c')">Check Answer</button>
+                        <div class="feedback"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summary -->
+            <div class="section-card">
+                <h3>Summary</h3>
+                <ul class="summary-list">
+                    <li>The <strong>Internet</strong> is a global network of interconnected computers &mdash; the biggest network in the world.</li>
+                    <li>An <strong>ISP (Internet Service Provider)</strong> provides the connection to access the Internet (e.g., PLDT, Globe, Converge).</li>
+                    <li>The <strong>World Wide Web (WWW)</strong> is the infrastructure that supports websites, email, and peer-to-peer networks.</li>
+                    <li>A <strong>website</strong> is a collection of web pages connected through hyperlinks, written in HTML.</li>
+                    <li><strong>Web browsers</strong> (Chrome, Firefox, Edge, Safari, Opera) interpret HTML documents and display web content.</li>
+                    <li>Every website has a unique <strong>URL</strong> with domain extensions (.com, .edu, .org, .gov, .net, .mil).</li>
+                    <li>There are three types of search services: <strong>Directories</strong>, <strong>Search Engines</strong>, and <strong>Meta Search Engines</strong>.</li>
+                    <li>Internet <strong>protocols</strong> (HTTP, HTTPS, FTP, SMTP, TCP/IP) govern data transmission.</li>
+                    <li><strong>Email</strong> consists of a header and body, and supports multimedia through MIME.</li>
+                    <li><strong>Ping</strong> is a network utility used to test the reachability of a host and measure round-trip time.</li>
+                </ul>
+            </div>
+
+            <!-- Lesson Navigation -->
+            <nav class="lesson-nav">
+                <a href="../syllabus.html">&larr; Back to Syllabus</a>
+                <a href="lesson2-data-communication.html">Next: Data Communication &rarr;</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <span class="logo-icon">◈</span>
+                        <span>ELEC 2 Learning Platform</span>
+                    </div>
+                    <p>An interactive learning platform for Web Design, designed to support BSIT and ACT students in developing strong web design foundations.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Course</h4>
+                        <ul>
+                            <li><a href="../syllabus.html">Web Design Syllabus</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="#">Lecture Notes</a></li>
+                            <li><a href="#">Web Design Standards</a></li>
+                            <li><a href="#">Reference Materials</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Contact Instructor</h4>
+                        <ul>
+                            <li><strong>Jastine M. Gatdula</strong></li>
+                            <li>College Instructor</li>
+                            <li><a href="mailto:jgatdula@hccci.edu.ph">jgatdula@hccci.edu.ph</a></li>
+                            <li>Campus: Surallah</li>
+                            <li>Consultation: Friday 7AM-2:30PM</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-legal">
+                    <p>&copy; 2026 HCCCI - College of Computer Studies. All rights reserved.</p>
+                </div>
+                <div class="footer-meta">
+                    <span>Academic Year 2025-2026 | Second Semester</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to Top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        Back to Top
+    </button>
+
+    <script src="../main.js"></script>
+    <script src="../lessons.js"></script>
+    <script src="../js/pdf-download.js"></script>
+</body>
+</html>
